@@ -95,6 +95,11 @@ export const API_ENDPOINTS = {
     verificationJob: (jobId: string) => `/chat-models/verifications/${jobId}`,
     verificationJobs: "/chat-models/verifications",
   },
+  adminConversations: {
+    conversation: (conversationId: string) =>
+      `/admin/conversations/${conversationId}`,
+    conversations: "/admin/conversations",
+  },
   conversations: {
     conversation: (conversationId: string) =>
       `/conversations/${conversationId}`,

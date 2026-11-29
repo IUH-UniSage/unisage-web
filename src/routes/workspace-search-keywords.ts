@@ -183,6 +183,18 @@ export const WORKSPACE_SEARCH_KEYWORDS: Record<string, WorkspaceSearchEntry> = {
       "chunk",
     ],
   },
+  "admin-conversations": {
+    keywords: [
+      "hội thoại",
+      "cuộc trò chuyện",
+      "lịch sử chat",
+      "tin nhắn",
+      "chat",
+      "conversation",
+      "conversations",
+      "message",
+    ],
+  },
   "admin-logs": {
     keywords: [
       "nhật ký",

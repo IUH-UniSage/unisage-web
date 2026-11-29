@@ -5,6 +5,7 @@ export const ROUTE_SEGMENTS = {
   categories: "categories",
   chat: "chat",
   chatConversation: ":conversationId",
+  conversations: "conversations",
   costManagement: "cost-management",
   departments: "departments",
   documents: "documents",
@@ -31,6 +32,7 @@ export const ROUTES = {
   adminAccessLevels: "/admin/access-levels",
   adminBackups: "/admin/backups",
   adminCategories: "/admin/categories",
+  adminConversations: "/admin/conversations",
   adminCostManagement: "/admin/cost-management",
   adminDepartments: "/admin/departments",
   adminDocuments: "/admin/documents",
@@ -100,6 +102,10 @@ export function adminDocumentIngestWizardPath(
   options?: IngestWizardPathOptions
 ): string {
   return withRestart(`${ROUTES.adminDocuments}/${documentId}/ingest`, options)
+}
+
+export function adminConversationDetailPath(conversationId: string): string {
+  return `${ROUTES.adminConversations}/${conversationId}`
 }
 
 export function adminUserNewPath(): string {

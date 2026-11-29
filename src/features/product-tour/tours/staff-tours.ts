@@ -266,6 +266,17 @@ export const PAGE_TOURS: Partial<Record<string, TourStep[]>> = {
     ),
     PAGINATION_STEP,
   ],
+  "admin-conversations": [
+    headerStep(
+      "Quản lý hội thoại",
+      "Cuộc trò chuyện của mọi người dùng và khách."
+    ),
+    searchStep("Tìm theo tiêu đề, tên, mã hoặc email người dùng."),
+    toolbarStep("Lọc theo loại người dùng và trạng thái hội thoại."),
+    FILTER_ACTIONS_STEP,
+    rowActionsStep("Xem lại toàn bộ tin nhắn hoặc xoá hội thoại."),
+    PAGINATION_STEP,
+  ],
   "admin-logs": [
     headerStep(
       "Nhật ký hệ thống",

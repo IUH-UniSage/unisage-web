@@ -49,6 +49,12 @@ const TicketDetailPage = lazy(async () => {
   return { default: TicketDetailPage }
 })
 
+const ConversationDetailPage = lazy(async () => {
+  const { ConversationDetailPage } =
+    await import("@/pages/system-admin/conversation-detail-page")
+  return { default: ConversationDetailPage }
+})
+
 const DocumentDetailPage = lazy(async () => {
   const { DocumentDetailPage } =
     await import("@/pages/shared/document-detail-page")
@@ -181,6 +187,16 @@ export const systemAdminRoutes: RouteObject = {
         </PermissionRoute>
       ),
       path: `${ROUTE_SEGMENTS.documents}/:documentId/chunks`,
+    },
+    {
+      element: (
+        <PermissionRoute
+          requiredPermissions={PERMISSION_POLICIES.adminConversations}
+        >
+          <ConversationDetailPage />
+        </PermissionRoute>
+      ),
+      path: `${ROUTE_SEGMENTS.conversations}/:conversationId`,
     },
     {
       element: <ProfilePage />,

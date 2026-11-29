@@ -10,6 +10,7 @@ import {
   Hourglass,
   Layers,
   LifeBuoy,
+  MessagesSquare,
   Settings,
   ShieldCheck,
   ShieldPlus,
@@ -109,6 +110,12 @@ const UserPage = lazy(async () => {
 const TicketPage = lazy(async () => {
   const { TicketPage } = await import("@/pages/system-admin/ticket-page")
   return { default: TicketPage }
+})
+
+const ConversationPage = lazy(async () => {
+  const { ConversationPage } =
+    await import("@/pages/system-admin/conversation-page")
+  return { default: ConversationPage }
 })
 
 const UsageLimitPage = lazy(async () => {
@@ -240,6 +247,15 @@ export const FEATURE_REGISTRY: FeatureEntry[] = [
     label: "Yêu cầu hỗ trợ",
     requiredPermissions: PERMISSION_POLICIES.adminTickets,
     segment: ROUTE_SEGMENTS.tickets,
+    workspaces: ["system-admin"],
+  },
+  {
+    element: <ConversationPage />,
+    icon: MessagesSquare,
+    key: "admin-conversations",
+    label: "Quản lý hội thoại",
+    requiredPermissions: PERMISSION_POLICIES.adminConversations,
+    segment: ROUTE_SEGMENTS.conversations,
     workspaces: ["system-admin"],
   },
   {
