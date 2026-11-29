@@ -2,8 +2,10 @@ import { API_ENDPOINTS } from "@/constants/api-endpoints"
 import {
   adminConversationDetailSchema,
   adminConversationPageSchema,
+  conversationTraceSchema,
   type AdminConversationDetail,
   type AdminConversationPage,
+  type ConversationTrace,
 } from "@/features/conversations/schemas/admin-conversation-schemas"
 import { httpClient } from "@/lib/axios-client"
 import { readSuccessData, type ApiResponse } from "@/utils/api-response"
@@ -35,6 +37,13 @@ export const adminConversationApi = {
       API_ENDPOINTS.adminConversations.conversation(conversationId)
     )
     return readSuccessData(response.data, adminConversationDetailSchema)
+  },
+
+  async getTrace(conversationId: string): Promise<ConversationTrace> {
+    const response = await httpClient.get<ApiResponse<ConversationTrace>>(
+      API_ENDPOINTS.adminConversations.trace(conversationId)
+    )
+    return readSuccessData(response.data, conversationTraceSchema)
   },
 
   async deleteConversation(conversationId: string): Promise<void> {
