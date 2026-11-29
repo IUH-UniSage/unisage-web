@@ -8,6 +8,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --animate-dot-drift: dot-drift 6s ease-in-out infinite;
+  @keyframes dot-drift {
+    50% {
+      transform: translate(14px, -12px);
+      opacity: 0.35;
+    }
+  }
   --font-heading: var(--font-sans);
   --font-sans: "SF Pro Display", "Be Vietnam Pro", sans-serif;
   --color-background: var(--background);

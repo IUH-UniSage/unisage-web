@@ -528,7 +528,7 @@ export function AuditLogList() {
             </div>
             <div
               {...tourAnchor(TOUR_ANCHORS.mobileList)}
-              className="grid gap-3 p-3 md:hidden"
+              className="grid grid-cols-1 gap-3 p-3 md:hidden"
             >
               {logs.map((log) => (
                 <article className="rounded-xl border p-4" key={log.id}>

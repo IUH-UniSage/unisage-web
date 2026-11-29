@@ -436,14 +436,14 @@ export function DocumentDialog({
                       <span className="text-sm font-semibold text-foreground">
                         Nhấn để chọn tệp
                       </span>
-                      <span className="text-sm text-muted-foreground">
-                        {" "}
+                      <span className="inline-block text-sm text-muted-foreground">
+                        {"\u00a0"}
                         hoặc kéo thả vào đây
                       </span>
                     </div>
                     <span className="text-xs text-muted-foreground">
                       Định dạng hỗ trợ:{" "}
-                      <span className="font-mono">
+                      <span className="inline-block font-mono">
                         {allowedExtensions.join(", ")}
                       </span>
                     </span>

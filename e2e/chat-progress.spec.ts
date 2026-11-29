@@ -141,9 +141,7 @@ test("shows the stored response time at the right of the answer's actions", asyn
   const total = page.getByText("16,24s", { exact: true })
   await expect(total).toBeVisible()
   // On the actions' row, at its right edge (as far right as the answer).
-  const report = page
-    .getByRole("button", { name: "Báo cáo câu trả lời này" })
-    .last()
+  const report = page.getByRole("button", { name: "Tạo yêu cầu hỗ trợ" }).last()
   const [totalBox, reportBox] = await Promise.all([
     total.boundingBox(),
     report.boundingBox(),

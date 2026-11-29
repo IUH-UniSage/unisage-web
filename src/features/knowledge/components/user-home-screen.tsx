@@ -2,14 +2,20 @@ import type { LucideIcon } from "lucide-react"
 import {
   ArrowRight,
   BookMarked,
+  Briefcase,
   CalendarDays,
   CircleCheck,
   FileQuestion,
+  FileText,
   GraduationCap,
   MessageSquareText,
+  Scale,
   Search,
   Send,
   Sparkles,
+  UserPlus,
+  Users,
+  Wallet,
 } from "lucide-react"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
@@ -18,42 +24,31 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { ROUTES } from "@/constants/paths"
+import { Skeleton } from "@/components/ui/skeleton"
+import { knowledgeCategoryPath, ROUTES } from "@/constants/paths"
 import { TOUR_ANCHORS, tourAnchor } from "@/constants/tour-anchors"
+import { usePublicCategoriesQuery } from "@/features/knowledge/queries/use-queries"
 
-type QuickLink = {
-  description: string
-  icon: LucideIcon
-  label: string
+const HOME_TOPIC_LIMIT = 8
+// The catch-all category is not a topic anyone looks for.
+const CATCH_ALL_CATEGORY = "Khác"
+
+// The database holds no icon: known categories get their own, new ones the default.
+const topicIcons: Record<string, LucideIcon> = {
+  "Biểu mẫu": FileText,
+  "Chương trình đào tạo": GraduationCap,
+  "Công tác sinh viên": Users,
+  "Học phí, học bổng": Wallet,
+  "Quy chế, quy định": Scale,
+  "Thi cử và điểm": CalendarDays,
+  "Thực tập, tốt nghiệp": Briefcase,
+  "Tuyển sinh": UserPlus,
 }
-
-const quickLinks: QuickLink[] = [
-  {
-    description: "Tìm hiểu quy định đăng ký học, tín chỉ và xét tốt nghiệp.",
-    icon: GraduationCap,
-    label: "Quy định học vụ",
-  },
-  {
-    description: "Tra cứu lịch học phí, miễn giảm và hướng dẫn thanh toán.",
-    icon: CalendarDays,
-    label: "Học phí và thời hạn",
-  },
-  {
-    description: "Xem sổ tay, quyết định và biểu mẫu chính thức đã kiểm chứng.",
-    icon: BookMarked,
-    label: "Thư viện tri thức",
-  },
-  {
-    description: "Tạo và theo dõi yêu cầu hỗ trợ gửi đến nhà trường.",
-    icon: FileQuestion,
-    label: "Yêu cầu hỗ trợ",
-  },
-]
 
 const verifySteps = [
   "Bấm số trích dẫn để mở đúng trang tài liệu",
   "Tải văn bản gốc về máy",
-  "Báo cáo nếu câu trả lời chưa đúng",
+  "Góp ý nếu câu trả lời chưa đúng",
 ]
 
 const suggestions = [
@@ -65,6 +60,11 @@ const suggestions = [
 export function UserHomePage() {
   const navigate = useNavigate()
   const [question, setQuestion] = useState("")
+  const categoriesQuery = usePublicCategoriesQuery()
+  // The API returns the categories with the most public documents first.
+  const topics = (categoriesQuery.data ?? [])
+    .filter((category) => category.name !== CATCH_ALL_CATEGORY)
+    .slice(0, HOME_TOPIC_LIMIT)
 
   const askAndGoToChat = (message: string) => {
     const trimmed = message.trim()
@@ -167,27 +167,37 @@ export function UserHomePage() {
           {...tourAnchor(TOUR_ANCHORS.homeTopics)}
           className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
         >
-          {quickLinks.map((item, index) => {
-            const Icon = item.icon
+          {categoriesQuery.isPending
+            ? Array.from({ length: 4 }, (_, index) => (
+                <Skeleton className="h-48 rounded-xl" key={index} />
+              ))
+            : null}
+          {!categoriesQuery.isPending && topics.length === 0 ? (
+            <p className="text-sm text-muted-foreground sm:col-span-2 xl:col-span-4">
+              Chưa có chủ đề nào để hiển thị.
+            </p>
+          ) : null}
+          {topics.map((item) => {
+            const Icon = topicIcons[item.name] ?? BookMarked
 
             return (
               <Card
-                className="group relative overflow-hidden border bg-card shadow-none transition-all hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg dark:border-white/[0.06] dark:bg-card dark:hover:border-primary/30 dark:hover:bg-muted"
-                key={item.label}
+                className="group relative overflow-hidden border bg-card py-0 shadow-none transition-all hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg dark:border-white/[0.06] dark:bg-card dark:hover:border-primary/30 dark:hover:bg-muted"
+                key={item.name}
               >
                 <div className="absolute inset-x-0 top-0 h-1 bg-primary dark:bg-info" />
                 <CardContent className="p-6">
                   <div className="mb-5 grid size-11 place-items-center rounded-xl bg-secondary text-primary dark:text-info">
                     <Icon aria-hidden="true" className="size-5" />
                   </div>
-                  <h3 className="font-semibold">{item.label}</h3>
+                  <h3 className="font-semibold">{item.name}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {item.description}
                   </p>
                   <Link
-                    aria-label={`Khám phá ${item.label}`}
+                    aria-label={`Khám phá ${item.name}`}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary dark:text-info"
-                    to={index === 3 ? ROUTES.tickets : ROUTES.knowledge}
+                    to={knowledgeCategoryPath(item.name)}
                   >
                     Khám phá
                     <ArrowRight

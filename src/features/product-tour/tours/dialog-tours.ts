@@ -196,7 +196,7 @@ export const DIALOG_TOURS = {
   "create-ticket": {
     steps: [
       dialogHeaderStep(
-        "Báo cáo câu trả lời",
+        "Góp ý câu trả lời",
         "Gửi câu trả lời này cho cán bộ xem xét. Câu hỏi và câu trả lời được đính kèm sẵn, bạn chỉ cần mô tả vấn đề."
       ),
       fieldStep(
@@ -216,7 +216,7 @@ export const DIALOG_TOURS = {
         "top"
       ),
       dialogFooterStep(
-        "Gửi yêu cầu. Mỗi câu trả lời chỉ báo cáo được một lần; theo dõi kết quả ở mục Yêu cầu hỗ trợ."
+        "Gửi yêu cầu. Mỗi câu trả lời chỉ góp ý được một lần; theo dõi kết quả ở mục Yêu cầu hỗ trợ."
       ),
     ],
   },
@@ -276,12 +276,12 @@ export const DIALOG_TOURS = {
     steps: [
       dialogHeaderStep(
         "Chi tiết yêu cầu",
-        "Trạng thái xử lý, nội dung bạn đã báo cáo và phản hồi của cán bộ."
+        "Trạng thái xử lý, nội dung bạn đã góp ý và phản hồi của cán bộ."
       ),
       fieldStep(
         TOUR_ANCHORS.ticketDetailContent,
         "Nội dung đã gửi",
-        "Loại vấn đề, mô tả của bạn, câu hỏi gốc và câu trả lời bị báo cáo."
+        "Loại vấn đề, mô tả của bạn, câu hỏi gốc và câu trả lời được góp ý."
       ),
       fieldStep(
         TOUR_ANCHORS.ticketDetailResolution,
@@ -355,12 +355,12 @@ export const DIALOG_TOURS = {
     steps: [
       dialogHeaderStep(
         "Yêu cầu hỗ trợ",
-        "Một câu trả lời của trợ lý bị người dùng báo cáo."
+        "Một câu trả lời của trợ lý được người dùng góp ý."
       ),
       fieldStep(
         TOUR_ANCHORS.ticketDetailContent,
-        "Nội dung báo cáo",
-        "Người gửi, mô tả vấn đề, câu hỏi gốc của người dùng và câu trả lời bị báo cáo – đủ để bạn đánh giá mà không cần mở lại cuộc trò chuyện."
+        "Nội dung góp ý",
+        "Người gửi, mô tả vấn đề, câu hỏi gốc của người dùng và câu trả lời được góp ý – đủ để bạn đánh giá mà không cần mở lại cuộc trò chuyện."
       ),
       fieldStep(
         TOUR_ANCHORS.ticketFormStatus,

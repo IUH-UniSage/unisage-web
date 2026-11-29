@@ -86,10 +86,10 @@ export function CreateTicketDialog({
         <DialogTourButton tourKey="create-ticket" />
         <form className="space-y-4" onSubmit={onSubmit}>
           <DialogHeader {...tourAnchor(TOUR_ANCHORS.dialogHeader)}>
-            <DialogTitle>Báo cáo câu trả lời này</DialogTitle>
+            <DialogTitle>Tạo yêu cầu hỗ trợ</DialogTitle>
             <DialogDescription>
               Gửi yêu cầu hỗ trợ để cán bộ xem xét câu trả lời của trợ lý. Mỗi
-              câu trả lời chỉ báo cáo được một lần.
+              câu trả lời chỉ góp ý được một lần.
             </DialogDescription>
           </DialogHeader>
 

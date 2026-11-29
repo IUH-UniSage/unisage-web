@@ -163,10 +163,7 @@ function MultiSelectField({
           <ChevronDown className="size-4 shrink-0 opacity-50" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-(--radix-dropdown-menu-trigger-width) min-w-48"
-      >
+      <DropdownMenuContent align="end" className="min-w-48">
         {options.map((option) => (
           <DropdownMenuCheckboxItem
             checked={items.includes(option.value)}

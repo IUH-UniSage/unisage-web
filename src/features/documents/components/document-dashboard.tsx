@@ -89,8 +89,13 @@ export function DocumentDashboard() {
         canUpdate={dashboard.canUpdate}
         currentPage={dashboard.page}
         documents={dashboard.documents}
+        filters={dashboard.filters}
+        isFiltered={dashboard.isFiltered}
+        onApplyFilters={dashboard.applyFilters}
         onEdit={(document) => navigate(editPath(document.id))}
+        onFilterChange={dashboard.setFilter}
         onPageChange={dashboard.setPage}
+        onResetFilters={dashboard.resetFilters}
         onProcess={(document) => navigate(wizardPath(document.id))}
         onReprocess={(document) =>
           navigate(wizardPath(document.id, { restart: true }))

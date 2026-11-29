@@ -113,10 +113,10 @@ export function AdminTicketDetail() {
           <Card className="border bg-card shadow-none">
             <CardHeader className="border-b">
               <CardTitle className="text-base font-semibold">
-                Nội dung báo cáo
+                Nội dung góp ý
               </CardTitle>
               <CardDescription>
-                Mô tả của người dùng, câu hỏi gốc và câu trả lời bị báo cáo.
+                Mô tả của người dùng, câu hỏi gốc và câu trả lời được góp ý.
               </CardDescription>
             </CardHeader>
             <CardContent {...tourAnchor(TOUR_ANCHORS.ticketDetailContent)}>

@@ -153,6 +153,7 @@ export function UsageLimitPlanList({
         cell: ({ row }) => <p className="font-semibold">{row.original.name}</p>,
         header: "Tên gói",
         id: "name",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => formatTokenLimit(row.original.dailyTokenLimit),
@@ -247,7 +248,7 @@ export function UsageLimitPlanList({
       {plans.length ? (
         <div
           {...tourAnchor(TOUR_ANCHORS.mobileList)}
-          className="grid gap-3 p-3 md:hidden"
+          className="grid grid-cols-1 gap-3 p-3 md:hidden"
         >
           {plans.map((plan, index) => (
             <article className="rounded-xl border p-4" key={plan.id}>

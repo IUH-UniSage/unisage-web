@@ -32,6 +32,9 @@ export const PERMISSION_POLICIES = {
     PERMISSIONS.budgetUpdate
   ),
   adminTickets: policy(PERMISSIONS.ticketRead),
+  // Everyone's conversations - not conversationRead, which end users hold.
+  adminConversations: policy(PERMISSIONS.conversationAdminRead),
+  adminConversationsDelete: policy(PERMISSIONS.conversationAdminAll),
   adminUsageLimits: policy(PERMISSIONS.usageLimitPlanRead),
   // UNISAGE-63: gated strictly on the system-health API's own read
   // permission - not superAdminAll (that was adminLogs' original mistake,

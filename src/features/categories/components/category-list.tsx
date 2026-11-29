@@ -70,6 +70,7 @@ export function CategoryList({
         cell: ({ row }) => <p className="font-semibold">{row.original.name}</p>,
         header: "Tên danh mục",
         id: "name",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => (
@@ -79,6 +80,7 @@ export function CategoryList({
         ),
         header: "Mô tả",
         id: "description",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => row.original.createdByName || "Hệ thống",
@@ -162,7 +164,7 @@ export function CategoryList({
       {categories.length ? (
         <div
           {...tourAnchor(TOUR_ANCHORS.mobileList)}
-          className="grid gap-3 p-3 md:hidden"
+          className="grid grid-cols-1 gap-3 p-3 md:hidden"
         >
           {categories.map((category, index) => (
             <article className="rounded-xl border p-4" key={category.id}>

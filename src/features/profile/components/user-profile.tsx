@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 
+import { PageBreadcrumbs } from "@/components/shared/page/page-breadcrumbs"
 import { UserAvatar } from "@/components/shared/navigation/user-avatar"
 import { Button } from "@/components/ui/button"
 import { TOUR_ANCHORS, tourAnchor } from "@/constants/tour-anchors"
@@ -42,6 +43,8 @@ export function UserProfile({ me }: { me: AppUser }) {
 
   return (
     <div className="mx-auto mt-6 mb-8 w-full max-w-[1200px] space-y-6 px-4">
+      <PageBreadcrumbs items={[{ label: "Thông tin cá nhân" }]} />
+
       <div
         {...tourAnchor(TOUR_ANCHORS.pageHeader)}
         className="flex flex-col gap-4 rounded-xl bg-gradient-to-r from-primary to-primary/75 p-6 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between"

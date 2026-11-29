@@ -1,7 +1,10 @@
 import { queryOptions } from "@tanstack/react-query"
 
 import { QUERY_POLICIES } from "@/constants/query-policies"
-import { documentApi } from "@/features/documents/api/document-api"
+import {
+  documentApi,
+  type DocumentListFilters,
+} from "@/features/documents/api/document-api"
 import { documentChunksApi } from "@/features/documents/api/document-chunks-api"
 import { documentKeys } from "@/features/documents/queries/keys"
 
@@ -27,11 +30,11 @@ export const documentOptions = {
       queryFn: () => documentApi.getDocument(id),
       queryKey: documentKeys.detail(id),
     }),
-  list: (page: number, limit: number) =>
+  list: (page: number, limit: number, filters: DocumentListFilters = {}) =>
     queryOptions({
       ...QUERY_POLICIES.list,
-      queryFn: () => documentApi.getDocuments(page, limit),
-      queryKey: documentKeys.list(page, limit),
+      queryFn: () => documentApi.getDocuments(page, limit, filters),
+      queryKey: documentKeys.list(page, limit, filters),
     }),
   versions: (id: string) =>
     queryOptions({

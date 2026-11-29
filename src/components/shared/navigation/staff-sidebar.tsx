@@ -34,16 +34,16 @@ export function StaffSidebar({
         className
       )}
     >
-      <div className="flex h-[72px] items-center border-b border-sidebar-border px-5">
+      <div className="flex h-[72px] shrink-0 items-center border-b border-sidebar-border px-5">
         <BrandLogo inverse workspace={workspaceLabel} />
       </div>
 
       <nav
         {...tourAnchor(TOUR_ANCHORS.sidebarNav)}
         aria-label={`Điều hướng ${workspaceLabel}`}
-        className="flex-1 p-3"
+        className="min-h-0 flex-1 overflow-y-auto px-3 py-4"
       >
-        <ul className="space-y-1">
+        <ul className="space-y-1.5">
           {visibleNavigation.map((item) => {
             const Icon = item.icon
 
@@ -76,7 +76,7 @@ export function StaffSidebar({
         </ul>
       </nav>
 
-      <div className="space-y-2 border-t border-sidebar-border p-3">
+      <div className="shrink-0 space-y-2 border-t border-sidebar-border px-3 py-4">
         <Button
           className="w-full justify-start border-white/30 bg-transparent text-white hover:bg-white/10"
           variant="outline"

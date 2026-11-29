@@ -5,11 +5,22 @@ import { ROUTE_SEGMENTS, ROUTES } from "@/constants/paths"
 import { ChatLayout } from "@/layouts/chat-layout"
 import { UserLayout } from "@/layouts/user-layout"
 import { WorkspacePlaceholderPage } from "@/pages/shared/workspace-placeholder-page"
-import { PrivateRoute } from "@/routes/private-route"
+import { LoginRequiredRoute } from "@/routes/login-required-route"
 
 const UserHomePage = lazy(async () => {
   const { UserHomePage } = await import("@/pages/user/user-home-page")
   return { default: UserHomePage }
+})
+
+const KnowledgePage = lazy(async () => {
+  const { KnowledgePage } = await import("@/pages/user/knowledge-page")
+  return { default: KnowledgePage }
+})
+
+const KnowledgeDetailPage = lazy(async () => {
+  const { KnowledgeDetailPage } =
+    await import("@/pages/user/knowledge-detail-page")
+  return { default: KnowledgeDetailPage }
 })
 
 const TicketsPage = lazy(async () => {
@@ -48,6 +59,42 @@ const ChatPage = lazy(async () => {
   return { default: ChatPage }
 })
 
+// What each gated page offers a signed-out visitor.
+const LOGIN_PROMPTS = {
+  TicketsPage: {
+    action: "Đăng nhập để tạo yêu cầu",
+    description:
+      "Gửi câu hỏi tới nhà trường và theo dõi phản hồi ngay tại đây.",
+    title: "Bạn cần hỗ trợ?",
+  },
+  TicketNewPage: {
+    action: "Đăng nhập và gửi câu hỏi",
+    description: "Nhà trường sẽ phản hồi ngay trong trang yêu cầu.",
+    title: "Gửi câu hỏi của bạn",
+  },
+  TicketDetailPage: {
+    action: "Đăng nhập để xem phản hồi",
+    description: "Xem nhà trường đã trả lời yêu cầu của bạn thế nào.",
+    title: "Phản hồi đang chờ bạn",
+  },
+  SharedLinksPage: {
+    action: "Đăng nhập để chia sẻ",
+    description: "Gửi liên kết cho bạn bè và thu hồi bất cứ lúc nào.",
+    title: "Chia sẻ đoạn chat hay",
+  },
+  ProfilePage: {
+    action: "Đăng nhập để xem hồ sơ",
+    description:
+      "Xem thông tin cá nhân và những tài liệu bạn được quyền truy cập.",
+    title: "Hồ sơ của bạn",
+  },
+  SharedConversationPage: {
+    action: "Đăng nhập để đọc",
+    description: "Đọc nội dung và hỏi tiếp từ chỗ họ dừng.",
+    title: "Bạn được chia sẻ một đoạn chat",
+  },
+}
+
 export const userRoutes: RouteObject[] = [
   {
     path: ROUTES.home,
@@ -59,38 +106,42 @@ export const userRoutes: RouteObject[] = [
       },
       {
         path: ROUTE_SEGMENTS.knowledge,
-        element: <WorkspacePlaceholderPage title="Thư viện tri thức" />,
+        element: <KnowledgePage />,
+      },
+      {
+        path: `${ROUTE_SEGMENTS.knowledge}/:documentId`,
+        element: <KnowledgeDetailPage />,
       },
       {
         path: ROUTE_SEGMENTS.tickets,
         element: (
-          <PrivateRoute>
+          <LoginRequiredRoute prompt={LOGIN_PROMPTS.TicketsPage}>
             <TicketsPage />
-          </PrivateRoute>
+          </LoginRequiredRoute>
         ),
       },
       {
         path: `${ROUTE_SEGMENTS.tickets}/new`,
         element: (
-          <PrivateRoute>
+          <LoginRequiredRoute prompt={LOGIN_PROMPTS.TicketNewPage}>
             <TicketNewPage />
-          </PrivateRoute>
+          </LoginRequiredRoute>
         ),
       },
       {
         path: `${ROUTE_SEGMENTS.tickets}/:ticketId`,
         element: (
-          <PrivateRoute>
+          <LoginRequiredRoute prompt={LOGIN_PROMPTS.TicketDetailPage}>
             <TicketDetailPage />
-          </PrivateRoute>
+          </LoginRequiredRoute>
         ),
       },
       {
         path: ROUTE_SEGMENTS.sharedLinks,
         element: (
-          <PrivateRoute>
+          <LoginRequiredRoute prompt={LOGIN_PROMPTS.SharedLinksPage}>
             <SharedLinksPage />
-          </PrivateRoute>
+          </LoginRequiredRoute>
         ),
       },
       {
@@ -99,13 +150,17 @@ export const userRoutes: RouteObject[] = [
       },
       {
         path: ROUTE_SEGMENTS.profile,
-        element: <ProfilePage />,
+        element: (
+          <LoginRequiredRoute prompt={LOGIN_PROMPTS.ProfilePage}>
+            <ProfilePage />
+          </LoginRequiredRoute>
+        ),
       },
     ],
   },
   {
     // A shared conversation link (UNISAGE-107): signed-in users only; the sign-in page comes back
-    // here afterwards (PrivateRoute `from`). Inside the chat shell, so the snapshot reads like
+    // here afterwards (LoginRequiredRoute). Inside the chat shell, so the snapshot reads like
     // the chat itself, with "continue" in place of the composer.
     path: `${ROUTES.share}/:token`,
     element: <ChatLayout />,
@@ -113,9 +168,9 @@ export const userRoutes: RouteObject[] = [
       {
         index: true,
         element: (
-          <PrivateRoute>
+          <LoginRequiredRoute prompt={LOGIN_PROMPTS.SharedConversationPage}>
             <SharedConversationPage />
-          </PrivateRoute>
+          </LoginRequiredRoute>
         ),
       },
     ],

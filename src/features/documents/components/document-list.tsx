@@ -6,7 +6,6 @@ import {
   MoreHorizontal,
   Pencil,
   RotateCcw,
-  Search,
   Trash2,
   UploadCloud,
 } from "lucide-react"
@@ -14,6 +13,7 @@ import { useCallback, useMemo } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { DataTable } from "@/components/shared/list/data-table"
+import { ListToolbar } from "@/components/shared/list/list-toolbar"
 import { Pagination } from "@/components/shared/list/pagination"
 import { SearchEmpty } from "@/components/shared/list/search-empty"
 import { Button } from "@/components/ui/button"
@@ -23,13 +23,28 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { TOUR_ANCHORS, tourAnchor } from "@/constants/tour-anchors"
-import { DOCUMENT_PAGE_SIZE } from "@/features/documents/hooks/use-document-dashboard"
+import { useCategoriesQuery } from "@/features/categories/queries/use-queries"
+import { useDepartmentsQuery } from "@/features/departments/queries/use-queries"
+import { departmentLabel } from "@/features/departments/utils/department-label"
+import { flattenDepartmentTreeWithDepth } from "@/features/departments/utils/tree"
+import {
+  ALL_FILTER,
+  DOCUMENT_PAGE_SIZE,
+  type DocumentFilterValues,
+} from "@/features/documents/hooks/use-document-dashboard"
 import { useDepartmentLabels } from "@/features/departments/hooks/use-department-labels"
 import type { Document } from "@/features/documents/schemas/document-schemas"
 import { cn } from "@/lib/utils"
 import {
+  DOC_STATUS_LABELS,
   getDocStatusBadgeClassName,
   getDocStatusLabel,
 } from "@/constants/doc-status"
@@ -140,8 +155,13 @@ type DocumentListProps = {
   canUpdate: boolean
   currentPage: number
   documents: Document[]
+  filters: DocumentFilterValues
+  isFiltered: boolean
+  onApplyFilters: () => void
   onEdit: (document: Document) => void
+  onFilterChange: (key: keyof DocumentFilterValues, value: string) => void
   onPageChange: (page: number) => void
+  onResetFilters: () => void
   onProcess: (document: Document) => void
   onReprocess: (document: Document) => void
   onRequestDelete: (document: Document) => void
@@ -182,14 +202,117 @@ function StatusBadge({
   )
 }
 
+type DocumentFiltersProps = {
+  filters: DocumentFilterValues
+  isFiltered: boolean
+  onApplyFilters: () => void
+  onFilterChange: (key: keyof DocumentFilterValues, value: string) => void
+  onResetFilters: () => void
+}
+
+function DocumentFilters({
+  filters,
+  isFiltered,
+  onApplyFilters,
+  onFilterChange,
+  onResetFilters,
+}: DocumentFiltersProps) {
+  const categoriesQuery = useCategoriesQuery()
+  const departmentsQuery = useDepartmentsQuery()
+  const flatDepartments = flattenDepartmentTreeWithDepth(
+    departmentsQuery.data ?? []
+  )
+
+  return (
+    <ListToolbar
+      autoApplyKey={[filters.status, filters.category, filters.department].join(
+        "|"
+      )}
+      isFiltered={isFiltered}
+      onApplyFilters={onApplyFilters}
+      onResetFilters={onResetFilters}
+      onSearchChange={(value) => onFilterChange("search", value)}
+      search={filters.search}
+      searchAriaLabel="Tìm tài liệu"
+      searchPlaceholder="Tìm theo tiêu đề tài liệu..."
+    >
+      <Select
+        onValueChange={(value) => onFilterChange("status", value)}
+        value={filters.status}
+      >
+        <SelectTrigger
+          aria-label="Lọc trạng thái tài liệu"
+          className="w-full sm:w-40"
+        >
+          <SelectValue placeholder="Tất cả trạng thái" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_FILTER}>Tất cả trạng thái</SelectItem>
+          {Object.entries(DOC_STATUS_LABELS).map(([status, label]) => (
+            <SelectItem key={status} value={status}>
+              {label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      <Select
+        onValueChange={(value) => onFilterChange("category", value)}
+        value={filters.category}
+      >
+        <SelectTrigger
+          aria-label="Lọc danh mục tài liệu"
+          className="w-full sm:w-44"
+        >
+          <SelectValue placeholder="Tất cả danh mục" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_FILTER}>Tất cả danh mục</SelectItem>
+          {(categoriesQuery.data ?? []).map((category) => (
+            <SelectItem key={category.id} value={category.id}>
+              {category.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      <Select
+        onValueChange={(value) => onFilterChange("department", value)}
+        value={filters.department}
+      >
+        <SelectTrigger
+          aria-label="Lọc phòng ban của tài liệu"
+          className="w-full sm:w-48"
+        >
+          <SelectValue placeholder="Tất cả phòng ban" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_FILTER}>Tất cả phòng ban</SelectItem>
+          {flatDepartments.map((department) => (
+            <SelectItem key={department.id} value={department.id}>
+              {"— ".repeat(department.depth)}
+              {departmentLabel(department)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </ListToolbar>
+  )
+}
+
 export function DocumentList({
   canDelete,
   canProcess,
   canUpdate,
   currentPage,
   documents,
+  filters,
+  isFiltered,
+  onApplyFilters,
   onEdit,
+  onFilterChange,
   onPageChange,
+  onResetFilters,
   onProcess,
   onReprocess,
   onRequestDelete,
@@ -226,6 +349,7 @@ export function DocumentList({
         ),
         header: "Tiêu đề",
         id: "title",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => row.original.fileType?.toUpperCase() || "—",
@@ -299,29 +423,13 @@ export function DocumentList({
 
   return (
     <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
-      {/*
-        TODO(UNISAGE-40): GET /documents currently only accepts page/limit
-        (see DocumentController) - no search/category/department/status
-        query params exist yet. This search box is a disabled placeholder
-        so the layout/space is reserved; wire it up (and add the matching
-        query params to documentApi.getDocuments) once the backend exposes
-        filtering, rather than faking it client-side against a single
-        paginated page.
-      */}
-      <div className="border-b p-3 md:p-4">
-        <div className="relative max-w-sm">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            aria-label="Tìm tài liệu (sắp có)"
-            className="pl-9"
-            disabled
-            placeholder="Tìm kiếm tài liệu (sắp có)..."
-          />
-        </div>
-      </div>
+      <DocumentFilters
+        filters={filters}
+        isFiltered={isFiltered}
+        onApplyFilters={onApplyFilters}
+        onFilterChange={onFilterChange}
+        onResetFilters={onResetFilters}
+      />
 
       {documents.length ? (
         <div className="hidden md:block">
@@ -336,7 +444,7 @@ export function DocumentList({
       {documents.length ? (
         <div
           {...tourAnchor(TOUR_ANCHORS.mobileList)}
-          className="grid gap-3 p-3 md:hidden"
+          className="grid grid-cols-1 gap-3 p-3 md:hidden"
         >
           {documents.map((document, index) => (
             <article className="rounded-xl border p-4" key={document.id}>
@@ -379,10 +487,17 @@ export function DocumentList({
       ) : null}
 
       {!documents.length ? (
-        <SearchEmpty
-          description="Chưa có tài liệu nào được thêm vào hệ thống."
-          title="Không có tài liệu"
-        />
+        isFiltered ? (
+          <SearchEmpty
+            description="Không có tài liệu nào khớp bộ lọc. Thử từ khóa khác hoặc đặt lại bộ lọc."
+            title="Không tìm thấy tài liệu"
+          />
+        ) : (
+          <SearchEmpty
+            description="Chưa có tài liệu nào được thêm vào hệ thống."
+            title="Không có tài liệu"
+          />
+        )
       ) : null}
 
       <Pagination

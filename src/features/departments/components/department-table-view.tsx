@@ -223,6 +223,7 @@ export function DepartmentTableView({
         },
         header: "Tên phòng ban",
         id: "name",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => {

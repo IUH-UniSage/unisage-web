@@ -1,6 +1,8 @@
 import { LayoutDashboard, Menu, UserRound } from "lucide-react"
-import { Link, Outlet, useLocation } from "react-router-dom"
+import { Suspense, useLayoutEffect } from "react"
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 
+import { BannerBackdrop } from "@/components/shared/banner-backdrop"
 import { BrandLogo } from "@/components/shared/brand/brand-logo"
 import { ThemeToggle } from "@/components/shared/theme-toggle"
 import { UserAccountMenu } from "@/components/shared/navigation/user-account-menu"
@@ -19,14 +21,12 @@ import { LogoutButton } from "@/features/auth/components/logout-button"
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import { ClientOverviewTour, ClientTourButton } from "@/features/product-tour"
 
-const userNavigation: { comingSoon?: boolean; label: string; to: string }[] = [
+const userNavigation = [
   {
     label: "Trợ lý UniSage",
     to: ROUTES.chat,
   },
   {
-    // Still a placeholder page - flagged so nobody clicks in expecting content.
-    comingSoon: true,
     label: "Thư viện tri thức",
     to: ROUTES.knowledge,
   },
@@ -47,21 +47,18 @@ function UserNavigation({ mobile = false }: { mobile?: boolean }) {
       >
         {userNavigation.map((item) => (
           <li key={item.label}>
-            <Link
+            {/* NavLink sets aria-current="page" on the section being viewed, detail pages
+                included; the active look hangs off that attribute. */}
+            <NavLink
               className={
                 mobile
-                  ? "flex min-h-14 items-center border-b border-primary/10 px-5 text-[14px] font-semibold text-primary uppercase transition-colors hover:bg-secondary hover:text-primary dark:text-white/82 dark:hover:bg-white/8"
-                  : "flex h-11 items-center px-3 text-[14px] font-semibold whitespace-nowrap text-primary uppercase transition-colors hover:bg-primary hover:text-knowledge focus-visible:bg-primary focus-visible:text-knowledge xl:px-4 dark:text-white/82"
+                  ? "flex min-h-14 items-center border-b border-primary/10 px-5 text-[14px] font-semibold text-primary uppercase transition-colors hover:bg-secondary hover:text-primary aria-[current=page]:border-l-4 aria-[current=page]:border-l-primary aria-[current=page]:bg-secondary dark:text-white/82 dark:hover:bg-white/8 dark:aria-[current=page]:bg-white/8"
+                  : "flex h-11 items-center px-3 text-[14px] font-semibold whitespace-nowrap text-primary uppercase transition-colors hover:bg-primary hover:text-knowledge focus-visible:bg-primary focus-visible:text-knowledge aria-[current=page]:bg-primary aria-[current=page]:text-knowledge xl:px-4 dark:text-white/82"
               }
               to={item.to}
             >
               {item.label}
-              {item.comingSoon ? (
-                <span className="ml-1.5 rounded-full bg-knowledge/20 px-1.5 py-0.5 text-[10px] font-semibold tracking-normal text-primary normal-case dark:text-knowledge">
-                  Sắp ra mắt
-                </span>
-              ) : null}
-            </Link>
+            </NavLink>
           </li>
         ))}
       </ul>
@@ -74,6 +71,13 @@ export function UserLayout() {
   const location = useLocation()
   const isInAdmin = location.pathname.startsWith(ROUTES.admin)
 
+  // A new page starts at the top; the router keeps the old scroll position otherwise. Keyed on
+  // the path only, so filtering within a page does not jump.
+  // Before paint, so the old scroll position never flashes on the new page.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
+
   return (
     <div className="min-h-svh bg-background">
       <ClientOverviewTour />
@@ -81,7 +85,7 @@ export function UserLayout() {
         <div className="hidden bg-sidebar text-white lg:block dark:border-b dark:border-white/[0.05]">
           <div className="mx-auto flex h-10 max-w-[1200px] items-center px-4 text-[11px] font-medium">
             <p className="truncate tracking-[0.02em]">
-              Trường Đại học Công nghiệp Thành phố Hồ Chí Minh
+              UniSage · Hỏi đúng nguồn, hiểu đúng quy định
             </p>
           </div>
         </div>
@@ -149,7 +153,8 @@ export function UserLayout() {
                   showCloseButton={false}
                   side="right"
                 >
-                  <SheetHeader className="knowledge-network relative flex h-28 justify-center bg-hero px-5 py-0 text-white">
+                  <SheetHeader className="relative isolate flex h-28 justify-center overflow-hidden px-5 py-0 text-white">
+                    <BannerBackdrop />
                     <SheetTitle className="sr-only">
                       Điều hướng người dùng
                     </SheetTitle>
@@ -221,7 +226,15 @@ export function UserLayout() {
       </header>
 
       <main>
-        <Outlet />
+        {/* Its own boundary keeps the header on screen while a page's code loads. */}
+        <Suspense fallback={<div className="min-h-svh" />}>
+          <div
+            className="animate-in duration-300 fade-in motion-reduce:animate-none"
+            key={location.pathname}
+          >
+            <Outlet />
+          </div>
+        </Suspense>
       </main>
     </div>
   )

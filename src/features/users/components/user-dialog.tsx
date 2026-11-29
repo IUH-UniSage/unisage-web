@@ -344,7 +344,7 @@ function UserForm({
                     aria-invalid={Boolean(errors.email)}
                     className="pl-9"
                     id="user-email"
-                    placeholder="VD: ten.ho@iuh.edu.vn"
+                    placeholder="VD: ten.ho@example.edu.vn"
                     type="email"
                     {...register("email")}
                   />

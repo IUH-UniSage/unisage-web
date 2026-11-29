@@ -5,6 +5,7 @@ export const ROUTE_SEGMENTS = {
   categories: "categories",
   chat: "chat",
   chatConversation: ":conversationId",
+  conversations: "conversations",
   costManagement: "cost-management",
   departments: "departments",
   documents: "documents",
@@ -31,6 +32,7 @@ export const ROUTES = {
   adminAccessLevels: "/admin/access-levels",
   adminBackups: "/admin/backups",
   adminCategories: "/admin/categories",
+  adminConversations: "/admin/conversations",
   adminCostManagement: "/admin/cost-management",
   adminDepartments: "/admin/departments",
   adminDocuments: "/admin/documents",
@@ -62,6 +64,15 @@ export const ROUTES = {
 } as const
 
 export type RouteKey = keyof typeof ROUTES
+
+export function knowledgeDocumentPath(documentId: string): string {
+  return `${ROUTES.knowledge}/${documentId}`
+}
+
+/** The public library filtered to one category (the name as stored in `categories`). */
+export function knowledgeCategoryPath(category: string): string {
+  return `${ROUTES.knowledge}?${new URLSearchParams({ category })}`
+}
 
 export function ticketNewPath(): string {
   return `${ROUTES.tickets}/new`
@@ -100,6 +111,10 @@ export function adminDocumentIngestWizardPath(
   options?: IngestWizardPathOptions
 ): string {
   return withRestart(`${ROUTES.adminDocuments}/${documentId}/ingest`, options)
+}
+
+export function adminConversationDetailPath(conversationId: string): string {
+  return `${ROUTES.adminConversations}/${conversationId}`
 }
 
 export function adminUserNewPath(): string {

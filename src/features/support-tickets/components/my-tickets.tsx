@@ -3,6 +3,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 
 import { Pagination } from "@/components/shared/list/pagination"
+import { PageBanner } from "@/components/shared/page/page-banner"
 import { Button } from "@/components/ui/button"
 import { SearchEmpty } from "@/components/shared/list/search-empty"
 import {
@@ -55,35 +56,25 @@ export function MyTickets() {
 
   return (
     <div className="mx-auto mt-6 mb-8 w-full max-w-[1200px] space-y-6 px-4">
-      <div
+      <PageBanner
+        breadcrumbs={[{ label: "Hỗ trợ" }]}
         {...tourAnchor(TOUR_ANCHORS.pageHeader)}
-        className="flex flex-col gap-4 rounded-xl bg-gradient-to-r from-primary to-primary/75 p-4 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
-        <div className="flex min-w-0 items-center gap-4">
-          <div className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15 text-white sm:size-14">
-            <LifeBuoy aria-hidden="true" className="size-6 sm:size-7" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-xs text-white/80">Hỗ trợ</p>
-            <h1 className="text-xl font-bold text-white sm:truncate sm:text-2xl">
-              Yêu cầu hỗ trợ của tôi
-            </h1>
-            <p className="text-sm text-white/80">
-              {data ? `${data.totalItems} yêu cầu` : "Đang tải..."}
-            </p>
-          </div>
-        </div>
-
-        <Button
-          asChild
-          className="shrink-0 bg-white text-primary hover:bg-white/90"
-        >
-          <Link to={ticketNewPath()}>
-            <Plus aria-hidden="true" className="mr-1 size-4" />
-            Tạo yêu cầu
-          </Link>
-        </Button>
-      </div>
+        action={
+          <Button
+            asChild
+            className="shrink-0 bg-white text-primary hover:bg-white/90"
+          >
+            <Link to={ticketNewPath()}>
+              <Plus aria-hidden="true" className="mr-1 size-4" />
+              Tạo yêu cầu
+            </Link>
+          </Button>
+        }
+        description={data ? `${data.totalItems} yêu cầu` : "Đang tải..."}
+        eyebrow="Hỗ trợ"
+        icon={LifeBuoy}
+        title="Yêu cầu hỗ trợ của tôi"
+      />
 
       <Card className="border bg-card shadow-none">
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -136,7 +127,7 @@ export function MyTickets() {
             </p>
           ) : tickets.length === 0 ? (
             <SearchEmpty
-              description="Bấm “Tạo yêu cầu” để gửi câu hỏi tới nhà trường, hoặc báo một câu trả lời sai của trợ lý bằng biểu tượng lá cờ dưới câu trả lời đó."
+              description="Bấm “Tạo yêu cầu” để gửi câu hỏi tới nhà trường, hoặc chọn nút “Tạo yêu cầu hỗ trợ” dưới một câu trả lời của trợ lý."
               title={
                 status
                   ? "Không có yêu cầu nào ở trạng thái này"

@@ -71,7 +71,7 @@ export function StaffWorkspaceLayout({
               <p className="hidden truncate text-xs text-muted-foreground sm:block">
                 Không gian làm việc
               </p>
-              <p className="truncate text-sm font-semibold text-foreground">
+              <p className="text-xs leading-tight font-semibold text-foreground sm:truncate sm:text-sm">
                 {workspaceLabel}
               </p>
             </div>
@@ -109,7 +109,7 @@ export function StaffWorkspaceLayout({
           ) : null}
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] p-4 md:px-6 md:py-4">
+        <main className="mx-auto w-full max-w-[1440px] p-4 pb-24 md:px-6 md:pt-4">
           {banner}
           <Outlet />
         </main>

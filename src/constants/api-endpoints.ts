@@ -48,10 +48,12 @@ export const API_ENDPOINTS = {
   },
   categories: {
     categories: "/categories",
+    publicCategories: "/categories/public",
     category: (categoryId: string) => `/categories/${categoryId}`,
   },
   documents: {
     documents: "/documents",
+    publicDocuments: "/documents/public",
     document: (documentId: string) => `/documents/${documentId}`,
     documentCitation: (documentId: string) =>
       `/documents/${documentId}/citation`,
@@ -94,6 +96,11 @@ export const API_ENDPOINTS = {
       `/chat-models/embedding-index/reindex/${runId}/cancel`,
     verificationJob: (jobId: string) => `/chat-models/verifications/${jobId}`,
     verificationJobs: "/chat-models/verifications",
+  },
+  adminConversations: {
+    conversation: (conversationId: string) =>
+      `/admin/conversations/${conversationId}`,
+    conversations: "/admin/conversations",
   },
   conversations: {
     conversation: (conversationId: string) =>

@@ -43,8 +43,8 @@ export const ERROR_CODE_MESSAGES: Record<number, string> = {
   2153: "Không thể xóa hoặc bỏ đánh dấu gói mặc định. Hãy chọn gói mặc định khác trước.",
   2154: "Gói hạn mức đang được gán cho vai trò, không thể xóa.",
   2138: "Mật khẩu hiện tại không đúng.",
-  2140: "Tin nhắn này đã được báo cáo rồi.",
-  2141: "Chỉ báo cáo được câu trả lời của trợ lý trong hội thoại của bạn.",
+  2140: "Tin nhắn này đã được góp ý rồi.",
+  2141: "Chỉ góp ý được câu trả lời của trợ lý trong hội thoại của bạn.",
   2142: "Yêu cầu hỗ trợ này đã đóng, không thể thay đổi nữa.",
   2143: "Cần nhập nội dung phản hồi khi đánh dấu đã giải quyết.",
 

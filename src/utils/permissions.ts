@@ -47,6 +47,8 @@ export const PERMISSIONS = {
   conversationRead: "CONVERSATION_READ",
   conversationCreate: "CONVERSATION_CREATE",
   conversationDelete: "CONVERSATION_DELETE",
+  conversationAdminAll: "CONVERSATION_ADMIN_ALL",
+  conversationAdminRead: "CONVERSATION_ADMIN_READ",
   usageLimitPlanAll: "USAGE_LIMIT_PLAN_ALL",
   usageLimitPlanRead: "USAGE_LIMIT_PLAN_READ",
   usageLimitPlanCreate: "USAGE_LIMIT_PLAN_CREATE",

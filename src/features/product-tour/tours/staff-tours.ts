@@ -208,11 +208,11 @@ export const PAGE_TOURS: Partial<Record<string, TourStep[]>> = {
   "admin-tickets": [
     headerStep(
       "Yêu cầu hỗ trợ",
-      "Các câu trả lời của trợ lý mà người dùng đã báo cáo. Xem chi tiết, cập nhật trạng thái và phản hồi người dùng tại đây."
+      "Các câu trả lời của trợ lý mà người dùng đã góp ý. Xem chi tiết, cập nhật trạng thái và phản hồi người dùng tại đây."
     ),
     searchStep("Tìm yêu cầu theo tiêu đề."),
     toolbarStep(
-      "Lọc theo trạng thái xử lý (Chờ xử lý, Đang xử lý, Đã giải quyết, Đã đóng) hoặc theo loại báo cáo, ví dụ AI không trả lời được hay nghi ngờ lộ thông tin bảo mật."
+      "Lọc theo trạng thái xử lý (Chờ xử lý, Đang xử lý, Đã giải quyết, Đã đóng) hoặc theo loại góp ý, ví dụ AI không trả lời được hay nghi ngờ lộ thông tin bảo mật."
     ),
     FILTER_ACTIONS_STEP,
     tableStep(
@@ -264,6 +264,17 @@ export const PAGE_TOURS: Partial<Record<string, TourStep[]>> = {
     rowActionsStep(
       "Xem chi tiết, Quản lý chunk đã lập chỉ mục, tiếp tục Xử lý nạp liệu (xem trước → chia đoạn → embedding) hoặc Chỉnh sửa thông tin và thay tệp."
     ),
+    PAGINATION_STEP,
+  ],
+  "admin-conversations": [
+    headerStep(
+      "Quản lý hội thoại",
+      "Cuộc trò chuyện của mọi người dùng và khách."
+    ),
+    searchStep("Tìm theo tiêu đề, tên, mã hoặc email người dùng."),
+    toolbarStep("Lọc theo loại người dùng và trạng thái hội thoại."),
+    FILTER_ACTIONS_STEP,
+    rowActionsStep("Xem lại toàn bộ tin nhắn hoặc xoá hội thoại."),
     PAGINATION_STEP,
   ],
   "admin-logs": [

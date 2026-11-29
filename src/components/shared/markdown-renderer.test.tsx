@@ -93,3 +93,16 @@ describe("MarkdownRenderer tables", () => {
     expect(screen.getByText("10")).toBeTruthy()
   })
 })
+
+describe("MarkdownRenderer nested numbered list", () => {
+  it("indents numbered steps written under a numbered item", () => {
+    render(
+      <MarkdownRenderer content={"3. Các bước\n   1. Bước một\n 2. Lệch"} />
+    )
+    const row = (text: string) => screen.getByText(text).parentElement
+
+    expect(row("Bước một")).toHaveClass("pl-6")
+    expect(row("Các bước")).toHaveClass("pl-2")
+    expect(row("Lệch")).toHaveClass("pl-2")
+  })
+})

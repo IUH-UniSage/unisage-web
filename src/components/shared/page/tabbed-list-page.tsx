@@ -53,13 +53,13 @@ export function TabbedListPage({
       <Tabs onValueChange={onTabChange} value={value}>
         <TabsList
           {...tourAnchor(TOUR_ANCHORS.pageTabs)}
-          // Scrolls sideways on narrow screens instead of widening the page.
-          className="w-full max-w-full [scrollbar-width:none] justify-start gap-1.5 overflow-x-auto bg-transparent p-0 md:w-auto"
+          // Wraps onto a second row on narrow screens, so no tab is hidden off screen.
+          className="h-auto! w-full max-w-full flex-wrap justify-start gap-1.5 bg-transparent p-0 md:w-auto"
         >
           {tabs.map((tab) => (
             <TabsTrigger
               {...tabTourAnchor(tab.value)}
-              className="flex-none px-1.5 md:px-3"
+              className="h-8 flex-none px-1.5 md:px-3"
               key={tab.value}
               value={tab.value}
             >
