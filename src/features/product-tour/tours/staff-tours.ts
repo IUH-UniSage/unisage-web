@@ -269,13 +269,8 @@ export const PAGE_TOURS: Partial<Record<string, TourStep[]>> = {
   "admin-conversations": [
     headerStep(
       "Quản lý hội thoại",
-      "Cuộc trò chuyện của mọi người dùng và khách."
+      "Chọn một hội thoại rồi bấm vào câu trả lời để xem chunk đã dùng, chunk nằm ở đâu và quyền truy cập."
     ),
-    searchStep("Tìm theo tiêu đề, tên, mã hoặc email người dùng."),
-    toolbarStep("Lọc theo loại người dùng và trạng thái hội thoại."),
-    FILTER_ACTIONS_STEP,
-    rowActionsStep("Xem lại toàn bộ tin nhắn hoặc xoá hội thoại."),
-    PAGINATION_STEP,
   ],
   "admin-logs": [
     headerStep(

@@ -101,6 +101,7 @@ export const API_ENDPOINTS = {
     conversation: (conversationId: string) =>
       `/admin/conversations/${conversationId}`,
     conversations: "/admin/conversations",
+    messages: "/admin/conversations/messages",
     trace: (conversationId: string) =>
       `/admin/conversations/${conversationId}/trace`,
   },

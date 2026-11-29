@@ -49,10 +49,10 @@ const TicketDetailPage = lazy(async () => {
   return { default: TicketDetailPage }
 })
 
-const ConversationDetailPage = lazy(async () => {
-  const { ConversationDetailPage } =
-    await import("@/pages/system-admin/conversation-detail-page")
-  return { default: ConversationDetailPage }
+const ConversationPage = lazy(async () => {
+  const { ConversationPage } =
+    await import("@/pages/system-admin/conversation-page")
+  return { default: ConversationPage }
 })
 
 const DocumentDetailPage = lazy(async () => {
@@ -193,7 +193,7 @@ export const systemAdminRoutes: RouteObject = {
         <PermissionRoute
           requiredPermissions={PERMISSION_POLICIES.adminConversations}
         >
-          <ConversationDetailPage />
+          <ConversationPage />
         </PermissionRoute>
       ),
       path: `${ROUTE_SEGMENTS.conversations}/:conversationId`,

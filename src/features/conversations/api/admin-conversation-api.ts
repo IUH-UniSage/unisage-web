@@ -3,16 +3,33 @@ import {
   adminConversationDetailSchema,
   adminConversationPageSchema,
   conversationTraceSchema,
+  messageHitPageSchema,
   type AdminConversationDetail,
   type AdminConversationPage,
   type ConversationTrace,
+  type MessageHitPage,
 } from "@/features/conversations/schemas/admin-conversation-schemas"
 import { httpClient } from "@/lib/axios-client"
 import { readSuccessData, type ApiResponse } from "@/utils/api-response"
 
+export type MessageSearchParams = {
+  conversationId?: string
+  limit: number
+  page: number
+  q: string
+  role?: "ASSISTANT" | "USER"
+}
+
 export type AdminConversationsParams = {
+  accessLevel?: number
+  departmentId?: string
+  role?: string
   deleted?: boolean
+  fromDate?: string
   guest?: boolean
+  hasError?: boolean
+  hasTicket?: boolean
+  toDate?: string
   limit: number
   // 1-based, like the rest of the UI.
   page: number
@@ -37,6 +54,14 @@ export const adminConversationApi = {
       API_ENDPOINTS.adminConversations.conversation(conversationId)
     )
     return readSuccessData(response.data, adminConversationDetailSchema)
+  },
+
+  async searchMessages(params: MessageSearchParams): Promise<MessageHitPage> {
+    const response = await httpClient.get<ApiResponse<MessageHitPage>>(
+      API_ENDPOINTS.adminConversations.messages,
+      { params }
+    )
+    return readSuccessData(response.data, messageHitPageSchema)
   },
 
   async getTrace(conversationId: string): Promise<ConversationTrace> {
