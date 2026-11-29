@@ -4,12 +4,15 @@ import { QUERY_POLICIES } from "@/constants/query-policies"
 import {
   adminConversationApi,
   type AdminConversationsParams,
+  type MessageSearchParams,
 } from "@/features/conversations/api/admin-conversation-api"
 
 export const adminConversationKeys = {
   all: ["admin-conversations"] as const,
   detail: (conversationId: string) =>
     [...adminConversationKeys.all, "detail", conversationId] as const,
+  messages: (params: MessageSearchParams) =>
+    [...adminConversationKeys.all, "messages", params] as const,
   trace: (conversationId: string) =>
     [...adminConversationKeys.all, "trace", conversationId] as const,
   list: (params: AdminConversationsParams) =>
@@ -31,6 +34,16 @@ export function useAdminConversationQuery(conversationId: string) {
     enabled: Boolean(conversationId),
     queryFn: () => adminConversationApi.getConversation(conversationId),
     queryKey: adminConversationKeys.detail(conversationId),
+  })
+}
+
+export function useMessageSearchQuery(params: MessageSearchParams) {
+  return useQuery({
+    ...QUERY_POLICIES.list,
+    enabled: params.q.length > 0,
+    placeholderData: keepPreviousData,
+    queryFn: () => adminConversationApi.searchMessages(params),
+    queryKey: adminConversationKeys.messages(params),
   })
 }
 

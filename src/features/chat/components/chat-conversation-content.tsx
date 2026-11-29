@@ -1,5 +1,6 @@
 import { Check, Copy } from "lucide-react"
 import type { ReactNode } from "react"
+import { cn } from "@/lib/utils"
 import { useRef, useState } from "react"
 
 import { BrandMark } from "@/components/shared/brand/brand-mark"
@@ -173,6 +174,15 @@ type ConversationMessagesProps = {
    */
   readOnly?: boolean
   turnProgress?: TurnProgress | null
+} & ReplySelection
+
+/** Lets the reader pick a reply (the admin's source inspector). */
+type ReplySelection = {
+  focusedMessageId?: string | null
+  onSelectReply?: (message: Message) => void
+  /** Under each reply; replaces the plain "Xem nguồn" button. */
+  renderReplyFooter?: (message: Message) => ReactNode
+  selectedReplyId?: string | null
 }
 
 function ConversationMessages({
@@ -180,7 +190,11 @@ function ConversationMessages({
   isStreaming = false,
   messages,
   onOpenCitation,
+  onSelectReply,
+  focusedMessageId = null,
+  renderReplyFooter,
   readOnly = false,
+  selectedReplyId = null,
   turnProgress = null,
 }: ConversationMessagesProps) {
   const latestReplyIndex = messages.findLastIndex(
@@ -192,15 +206,38 @@ function ConversationMessages({
       {messages.map((message, index) =>
         message.role === "USER" ? (
           <div
-            className="group flex animate-in flex-col items-end gap-1.5 duration-300 fade-in slide-in-from-bottom-2"
+            className={cn(
+              "group flex animate-in flex-col items-end gap-1.5 duration-300 fade-in slide-in-from-bottom-2",
+              message.id === focusedMessageId &&
+                "rounded-3xl ring-2 ring-knowledge"
+            )}
+            id={`message-${message.id}`}
             key={message.id}
           >
             <UserTurn message={message} previous={messages[index - 1]} />
           </div>
         ) : (
           <div
-            className="group w-full animate-in space-y-2 py-1 duration-300 fade-in slide-in-from-bottom-2"
+            className={cn(
+              "group w-full animate-in space-y-2 py-1 duration-300 fade-in slide-in-from-bottom-2",
+              onSelectReply &&
+                "-mx-3 cursor-pointer rounded-xl px-3 transition-colors hover:bg-muted/50",
+              message.id === selectedReplyId &&
+                "bg-muted/60 ring-2 ring-primary/40",
+              message.id === focusedMessageId && "ring-2 ring-knowledge"
+            )}
+            id={`message-${message.id}`}
             key={message.id}
+            onClick={
+              onSelectReply
+                ? (event) => {
+                    // Links and buttons inside the reply keep their own action.
+                    const target = event.target as Element
+                    if (!target.closest("a, button, summary, pre, ol"))
+                      onSelectReply(message)
+                  }
+                : undefined
+            }
           >
             {PENDING_STATUSES.has(message.status) && !message.content ? (
               turnProgress?.messageId === message.id ? (
@@ -246,6 +283,7 @@ function ConversationMessages({
                 }
               />
             )}
+            {renderReplyFooter?.(message)}
             {/* The clock keeps running while the answer streams in. */}
             {turnProgress?.messageId === message.id && message.content ? (
               <ElapsedTime
@@ -265,7 +303,7 @@ type ReadOnlyConversationProps = {
   header?: ReactNode
   messages: Message[]
   onOpenCitation: (citation: Citation) => void
-}
+} & ReplySelection
 
 /**
  * A conversation without composer, clarification panel, feedback or report
@@ -275,6 +313,10 @@ export function ReadOnlyConversation({
   header,
   messages,
   onOpenCitation,
+  focusedMessageId,
+  onSelectReply,
+  renderReplyFooter,
+  selectedReplyId,
 }: ReadOnlyConversationProps) {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-7 px-4 pt-6 pb-10 md:px-8 md:pt-10">
@@ -282,7 +324,11 @@ export function ReadOnlyConversation({
       <ConversationMessages
         messages={messages}
         onOpenCitation={onOpenCitation}
+        focusedMessageId={focusedMessageId}
+        onSelectReply={onSelectReply}
         readOnly
+        renderReplyFooter={renderReplyFooter}
+        selectedReplyId={selectedReplyId}
       />
     </div>
   )

@@ -8,12 +8,26 @@ import {
 
 // Mirrors the backend `/admin/conversations` responses.
 export const adminConversationSchema = z.object({
+  clientIp: z.string().nullish(),
   createdAt: z.string(),
   deletedAt: z.string().nullish(),
+  errorCount: z.number().int().nonnegative().default(0),
   guest: z.boolean(),
   id: z.uuid(),
   messageCount: z.number().int().nonnegative(),
   ownerCode: z.string().nullish(),
+  ownerDepartments: z
+    .array(
+      z.object({
+        accessLevel: z.number().int(),
+        departmentId: z.string(),
+        departmentName: z.string(),
+      })
+    )
+    .default([]),
+  ownerRole: z.string().nullish(),
+  ticketCount: z.number().int().nonnegative().default(0),
+  userAgent: z.string().nullish(),
   ownerEmail: z.string().nullish(),
   ownerId: z.uuid().nullish(),
   ownerName: z.string().nullish(),
@@ -88,6 +102,28 @@ export const conversationTraceSchema = z.object({
     })
   ),
   documents: z.array(documentAccessSchema),
+  usages: z
+    .array(
+      z.object({
+        costUsd: z.number().nullish(),
+        inputTokens: z.number().int(),
+        latencyMs: z.number().nullish(),
+        messageId: z.uuid(),
+        outputTokens: z.number().int(),
+        steps: z.array(
+          z.object({
+            errorCode: z.string().nullish(),
+            inputTokens: z.number().int(),
+            latencyMs: z.number().nullish(),
+            model: z.string().nullish(),
+            node: z.string(),
+            outputTokens: z.number().int(),
+            status: z.string(),
+          })
+        ),
+      })
+    )
+    .default([]),
   owner: z.object({
     departments: z.array(
       z.object({
@@ -103,3 +139,26 @@ export const conversationTraceSchema = z.object({
 })
 
 export type ConversationTrace = z.infer<typeof conversationTraceSchema>
+
+// GET /admin/conversations/messages
+export const messageHitPageSchema = z.object({
+  data: z.array(
+    z.object({
+      conversationId: z.uuid(),
+      conversationTitle: z.string().nullish(),
+      createdAt: z.string(),
+      guest: z.boolean(),
+      messageId: z.uuid(),
+      ownerCode: z.string().nullish(),
+      ownerName: z.string().nullish(),
+      role: z.enum(["USER", "ASSISTANT", "SYSTEM"]),
+      snippet: z.string(),
+      status: z.string().nullish(),
+      traceId: z.string().nullish(),
+    })
+  ),
+  totalItems: z.number().int().nonnegative(),
+  totalPages: z.number().int().nonnegative(),
+})
+
+export type MessageHitPage = z.infer<typeof messageHitPageSchema>
