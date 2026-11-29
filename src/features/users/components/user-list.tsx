@@ -215,6 +215,7 @@ export function UserList({
         ),
         header: "Người dùng",
         id: "name",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => {
@@ -385,7 +386,7 @@ export function UserList({
 
           <div
             {...tourAnchor(TOUR_ANCHORS.mobileList)}
-            className="grid gap-3 p-3 md:hidden"
+            className="grid grid-cols-1 gap-3 p-3 md:hidden"
           >
             {users.map((user, index) => (
               <article className="rounded-xl border p-4" key={user.id}>

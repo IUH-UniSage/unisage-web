@@ -48,10 +48,12 @@ export const API_ENDPOINTS = {
   },
   categories: {
     categories: "/categories",
+    publicCategories: "/categories/public",
     category: (categoryId: string) => `/categories/${categoryId}`,
   },
   documents: {
     documents: "/documents",
+    publicDocuments: "/documents/public",
     document: (documentId: string) => `/documents/${documentId}`,
     documentCitation: (documentId: string) =>
       `/documents/${documentId}/citation`,

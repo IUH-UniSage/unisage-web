@@ -1,9 +1,13 @@
 import { Flag } from "lucide-react"
 import { useState } from "react"
-import { useLocation, useNavigate } from "react-router-dom"
 
+import { LoginRequiredDialog } from "@/components/shared/dialog/login-required-dialog"
 import { Button } from "@/components/ui/button"
-import { ROUTES } from "@/constants/paths"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import type { Message } from "@/features/chat/schemas/chat-schemas"
 import { CreateTicketDialog } from "@/features/support-tickets/components/create-ticket-dialog"
@@ -16,7 +20,7 @@ type ReportMessageButtonProps = {
   questionText: string | null
 }
 
-// Sits beside the copy button under an assistant reply. Guests are sent to
+// Sits beside the copy button under an assistant reply. Guests are asked to
 // sign in; a reply that already has a ticket stays disabled (the ticket id
 // comes back on the message, so this survives a reload).
 export function ReportMessageButton({
@@ -25,35 +29,29 @@ export function ReportMessageButton({
   questionText,
 }: ReportMessageButtonProps) {
   const { session } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
   const [isOpen, setIsOpen] = useState(false)
-  const isReported = Boolean(message.ticketId)
-  const label = isReported ? "Đã báo cáo" : "Báo cáo câu trả lời này"
-
-  const handleClick = () => {
-    if (!session) {
-      void navigate(ROUTES.signIn, { state: { from: location.pathname } })
-      return
-    }
-    setIsOpen(true)
-  }
+  const isSent = Boolean(message.ticketId)
+  const label = isSent ? "Đã tạo yêu cầu hỗ trợ" : "Tạo yêu cầu hỗ trợ"
 
   return (
     <>
-      <Button
-        aria-label={label}
-        className="size-7 text-muted-foreground hover:text-foreground"
-        disabled={isReported || disabled}
-        onClick={handleClick}
-        size="icon"
-        title={label}
-        variant="ghost"
-      >
-        <Flag
-          className={cn("size-4", isReported && "fill-current text-amber-500")}
-        />
-      </Button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            aria-label={label}
+            className="size-7 text-muted-foreground hover:text-foreground"
+            disabled={isSent || disabled}
+            onClick={() => setIsOpen(true)}
+            size="icon"
+            variant="ghost"
+          >
+            <Flag
+              className={cn("size-4", isSent && "fill-current text-amber-500")}
+            />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
       {session ? (
         <CreateTicketDialog
           defaultTitle={(questionText ?? "").trim()}
@@ -61,7 +59,18 @@ export function ReportMessageButton({
           onOpenChange={setIsOpen}
           open={isOpen}
         />
-      ) : null}
+      ) : (
+        <LoginRequiredDialog
+          onOpenChange={setIsOpen}
+          open={isOpen}
+          prompt={{
+            action: "Đăng nhập và gửi câu hỏi",
+            description:
+              "Gửi câu trả lời này cho nhà trường kiểm tra và phản hồi.",
+            title: "Câu trả lời chưa đúng?",
+          }}
+        />
+      )}
     </>
   )
 }

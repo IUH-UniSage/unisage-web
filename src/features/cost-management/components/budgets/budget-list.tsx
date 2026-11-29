@@ -219,7 +219,7 @@ export function BudgetList({
       {budgets.length ? (
         <div
           {...tourAnchor(TOUR_ANCHORS.mobileList)}
-          className="grid gap-3 p-3 md:hidden"
+          className="grid grid-cols-1 gap-3 p-3 md:hidden"
         >
           {budgets.map((budget) => (
             <article className="rounded-xl border p-4" key={budget.id}>

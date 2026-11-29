@@ -38,11 +38,11 @@ export function SourcePanel({
       // Desktop has no source chips under the reply: the reply tour's sources step
       // points here instead (the first visible anchor wins).
       {...tourAnchor(TOUR_ANCHORS.chatReplyCitations)}
-      className="hidden min-h-0 shrink-0 flex-col overflow-hidden border-l border-border/60 bg-muted/30 backdrop-blur-xs xl:flex dark:border-white/[0.08] dark:bg-muted/10"
+      className="hidden min-h-0 shrink-0 flex-col overflow-hidden border-l border-border/40 bg-secondary/40 xl:flex dark:border-white/[0.06] dark:bg-muted/15"
       style={{ width: `${width}px` }}
     >
       {/* Top Header of Source Panel */}
-      <div className="flex h-14 shrink-0 items-center justify-between border-b border-border/60 bg-background/60 px-4 backdrop-blur-md dark:border-white/[0.08]">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-border/40 px-4 dark:border-white/[0.08]">
         <div className="flex items-center gap-2.5">
           <div className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary shadow-2xs ring-1 ring-primary/20">
             <BookOpen aria-hidden="true" className="size-4" />
@@ -51,7 +51,7 @@ export function SourcePanel({
             <h2 className="text-sm font-semibold tracking-tight text-foreground">
               Nguồn tham chiếu
             </h2>
-            <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary ring-1 ring-primary/20">
+            <span className="grid size-5 place-items-center rounded-full bg-primary/10 text-[11px] leading-none font-bold text-primary tabular-nums ring-1 ring-primary/20">
               {groups.length}
             </span>
           </div>

@@ -1,4 +1,4 @@
-import { PanelLeftOpen, Share2, Sparkles } from "lucide-react"
+import { House, PanelLeftOpen, Share2, Sparkles } from "lucide-react"
 import { type ReactNode, useState } from "react"
 import { Link } from "react-router-dom"
 
@@ -73,6 +73,11 @@ export function MobileChatHeader({
       </Link>
 
       <div className="ml-auto flex items-center gap-1">
+        <Button asChild size="icon" variant="ghost">
+          <Link aria-label="Về trang chủ" to={ROUTES.home}>
+            <House aria-hidden="true" className="size-5" />
+          </Link>
+        </Button>
         {onShare ? <ShareButton compact onClick={onShare} /> : null}
         <ClientTourButton pathname={ROUTES.chat} />
         <ThemeToggle />
@@ -98,7 +103,19 @@ export function DesktopChatHeader({
   onShare,
 }: DesktopChatHeaderProps) {
   return (
-    <header className="hidden h-14 shrink-0 items-center justify-end px-4 xl:flex">
+    <header className="hidden h-14 shrink-0 items-center justify-between px-4 xl:flex">
+      <Button
+        asChild
+        className="h-8 gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-primary hover:bg-secondary hover:text-primary dark:text-info"
+        size="sm"
+        variant="ghost"
+      >
+        <Link to={ROUTES.home}>
+          <House aria-hidden="true" className="size-4" />
+          <span>Trang chủ</span>
+        </Link>
+      </Button>
+
       {/* Right actions: Open Sources button (when closed) + ThemeToggle (no ... icon) */}
       <div className="flex items-center gap-2">
         {!isSourcesOpen && activeConversation ? (

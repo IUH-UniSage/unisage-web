@@ -131,6 +131,10 @@ test("a signed-out recipient signs in, lands back on the link and continues", as
   ])
 
   await page.goto(`/share/${TOKEN}`)
+  await page
+    .getByRole("dialog", { name: "Bạn được chia sẻ một đoạn chat" })
+    .getByRole("link", { name: "Đăng nhập để đọc" })
+    .click()
   await expect(page).toHaveURL(/\/login$/)
   await page.getByLabel("Mã sinh viên hoặc mã giảng viên").fill("SV002")
   await page.getByRole("textbox", { name: "Mật khẩu" }).fill("Secret@123")
@@ -141,7 +145,7 @@ test("a signed-out recipient signs in, lands back on the link and continues", as
   await expect(page.getByText(/Hội thoại được chia sẻ · /)).toBeVisible()
   await expect(page.getByLabel("Tin nhắn gửi UniSage")).toHaveCount(0)
   await expect(
-    page.getByRole("button", { name: "Báo cáo câu trả lời này" })
+    page.getByRole("button", { name: "Tạo yêu cầu hỗ trợ" })
   ).toHaveCount(0)
   const pageWidth = await page.evaluate(
     () => document.documentElement.scrollWidth

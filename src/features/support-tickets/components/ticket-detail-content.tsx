@@ -74,7 +74,7 @@ export function TicketDetailContent({
             )}
           </Block>
 
-          <Block title="Câu trả lời được báo cáo">
+          <Block title="Câu trả lời được góp ý">
             <div className="max-h-56 overflow-y-auto">
               <MarkdownRenderer content={ticket.messageContent ?? ""} />
             </div>

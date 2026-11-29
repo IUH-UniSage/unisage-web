@@ -234,6 +234,10 @@ function ConversationMessages({
                 message={message}
                 onOpenCitation={onOpenCitation}
                 questionText={findQuestionBefore(messages, index)}
+                isGenerating={
+                  PENDING_STATUSES.has(message.status) ||
+                  (isStreaming && index === messages.length - 1)
+                }
                 // Ids are only the server's once the stream is done and
                 // the messages are refetched.
                 readOnly={readOnly}
@@ -315,6 +319,8 @@ function UserTurn({
 
 type AssistantReplyProps = {
   content: string
+  // Still being written: the copy and report buttons wait for the whole answer.
+  isGenerating: boolean
   // Only the newest reply carries tour anchors, so the reply tour points at
   // what the student just read rather than the top of a long thread.
   isLatest: boolean
@@ -327,6 +333,7 @@ type AssistantReplyProps = {
 
 function AssistantReply({
   content,
+  isGenerating,
   isLatest,
   message,
   onOpenCitation,
@@ -406,28 +413,30 @@ function AssistantReply({
       {clarification?.status === "cancelled" ? (
         <CancelledClarificationCard panel={clarification.panel} />
       ) : null}
-      <div
-        {...(isLatest ? tourAnchor(TOUR_ANCHORS.chatReplyActions) : {})}
-        className="flex items-center gap-1"
-      >
-        <CopyMessageButton content={text} />
-        {readOnly ? null : (
-          <ReportMessageButton
-            disabled={reportDisabled}
-            message={message}
-            questionText={questionText}
-          />
-        )}
-        {message.responseTimeMs != null ? (
-          // Pushed to the row's right edge, under the end of the answer.
-          <span
-            className="ml-auto text-xs text-muted-foreground tabular-nums"
-            title="Thời gian từ lúc gửi câu hỏi tới khi trả lời xong"
-          >
-            {formatResponseTime(message.responseTimeMs)}
-          </span>
-        ) : null}
-      </div>
+      {isGenerating ? null : (
+        <div
+          {...(isLatest ? tourAnchor(TOUR_ANCHORS.chatReplyActions) : {})}
+          className="flex items-center gap-1"
+        >
+          <CopyMessageButton content={text} />
+          {readOnly ? null : (
+            <ReportMessageButton
+              disabled={reportDisabled}
+              message={message}
+              questionText={questionText}
+            />
+          )}
+          {message.responseTimeMs != null ? (
+            // Pushed to the row's right edge, under the end of the answer.
+            <span
+              className="ml-auto text-xs text-muted-foreground tabular-nums"
+              title="Thời gian từ lúc gửi câu hỏi tới khi trả lời xong"
+            >
+              {formatResponseTime(message.responseTimeMs)}
+            </span>
+          ) : null}
+        </div>
+      )}
     </>
   )
 }
@@ -478,7 +487,7 @@ export function NewConversation({
     <div className="chat-empty-ambient flex min-h-0 flex-1 flex-col px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:items-center md:justify-center md:py-8">
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center text-center md:flex-none">
         <BrandMark className="size-14 md:size-16" />
-        <h2 className="mt-4 text-lg font-semibold tracking-tight md:mt-5 md:text-xl">
+        <h2 className="mt-4 text-lg font-semibold tracking-tight text-primary md:mt-5 md:text-xl dark:text-info">
           Bắt đầu cuộc trò chuyện mới
         </h2>
         <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground md:max-w-md">

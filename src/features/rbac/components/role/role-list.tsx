@@ -256,6 +256,7 @@ export function RoleList({
         ),
         header: "Tên vai trò",
         id: "name",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => <RolePermissionBadges role={row.original} />,
@@ -389,7 +390,7 @@ export function RoleList({
 
           <div
             {...tourAnchor(TOUR_ANCHORS.mobileList)}
-            className="grid gap-3 p-3 md:hidden"
+            className="grid grid-cols-1 gap-3 p-3 md:hidden"
           >
             {roles.map((role, index) => (
               <article className="rounded-xl border p-4" key={role.id}>

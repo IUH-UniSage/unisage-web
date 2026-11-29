@@ -122,6 +122,7 @@ export function AccessLevelList({
           ),
         header: "Mô tả",
         id: "description",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => (
@@ -191,7 +192,7 @@ export function AccessLevelList({
       {accessLevels.length ? (
         <div
           {...tourAnchor(TOUR_ANCHORS.mobileList)}
-          className="grid gap-3 p-3 md:hidden"
+          className="grid grid-cols-1 gap-3 p-3 md:hidden"
         >
           {accessLevels.map((accessLevel, index) => (
             <article className="rounded-xl border p-4" key={accessLevel.id}>

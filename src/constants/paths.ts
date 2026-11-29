@@ -65,6 +65,15 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES
 
+export function knowledgeDocumentPath(documentId: string): string {
+  return `${ROUTES.knowledge}/${documentId}`
+}
+
+/** The public library filtered to one category (the name as stored in `categories`). */
+export function knowledgeCategoryPath(category: string): string {
+  return `${ROUTES.knowledge}?${new URLSearchParams({ category })}`
+}
+
 export function ticketNewPath(): string {
   return `${ROUTES.tickets}/new`
 }

@@ -101,7 +101,7 @@ test("explains the answer at the end of the chat tour once there is one", async 
   }
   expect(titles).not.toContain("Tài khoản")
   expect(titles).toContain("Nguồn của câu trả lời")
-  expect(titles).toContain("Sao chép hoặc báo cáo")
+  expect(titles).toContain("Sao chép và hỗ trợ")
   await page.screenshot({
     path: testInfo.outputPath(
       `client-tour-chat-reply-${testInfo.project.name}.png`

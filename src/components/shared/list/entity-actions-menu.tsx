@@ -58,7 +58,7 @@ export function EntityActionsMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="w-48"
+        className="min-w-48"
         onClick={(event) => event.stopPropagation()}
       >
         {onDetail ? (

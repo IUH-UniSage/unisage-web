@@ -40,8 +40,8 @@ export const CHAT_REPLY_STEPS: readonly TourStep[] = [
   ),
   fieldStep(
     TOUR_ANCHORS.chatReplyActions,
-    "Sao chép hoặc báo cáo",
-    "Sao chép câu trả lời, hoặc bấm biểu tượng lá cờ nếu câu trả lời sai. Báo cáo trở thành một yêu cầu hỗ trợ để cán bộ xem xét (cần đăng nhập).",
+    "Sao chép và hỗ trợ",
+    "Sao chép câu trả lời, hoặc bấm “Tạo yêu cầu hỗ trợ” nếu cần người trả lời lại (cần đăng nhập).",
     "top"
   ),
 ]
@@ -145,7 +145,7 @@ export const CLIENT_PAGE_TOURS: readonly ClientPageTour[] = [
       fieldStep(
         TOUR_ANCHORS.chatGuestSignIn,
         "Đăng nhập để lưu lại",
-        "Bạn đang dùng với tư cách khách: cuộc trò chuyện không được lưu. Đăng nhập để giữ lịch sử và báo cáo câu trả lời sai.",
+        "Bạn đang dùng với tư cách khách: cuộc trò chuyện không được lưu. Đăng nhập để giữ lịch sử và góp ý câu trả lời sai.",
         "right"
       ),
       fieldStep(
@@ -164,7 +164,7 @@ export const CLIENT_PAGE_TOURS: readonly ClientPageTour[] = [
     steps: [
       headerStep(
         "Yêu cầu hỗ trợ của tôi",
-        "Các câu trả lời bạn đã báo cáo và tình trạng xử lý của cán bộ."
+        "Các câu trả lời bạn đã góp ý và tình trạng xử lý của cán bộ."
       ),
       fieldStep(
         TOUR_ANCHORS.myTicketFilter,
@@ -174,7 +174,7 @@ export const CLIENT_PAGE_TOURS: readonly ClientPageTour[] = [
       fieldStep(
         TOUR_ANCHORS.myTicketList,
         "Danh sách yêu cầu",
-        "Bấm một yêu cầu để xem chi tiết và phản hồi của cán bộ. Để tạo yêu cầu mới, bấm biểu tượng lá cờ dưới câu trả lời trong khung chat.",
+        "Bấm một yêu cầu để xem chi tiết và phản hồi của cán bộ. Để tạo yêu cầu mới, chọn nút “Tạo yêu cầu hỗ trợ” dưới câu trả lời trong khung chat.",
         "top"
       ),
       PAGINATION_STEP,
@@ -187,12 +187,12 @@ export const CLIENT_PAGE_TOURS: readonly ClientPageTour[] = [
     steps: [
       headerStep(
         "Chi tiết yêu cầu",
-        "Trạng thái xử lý, nội dung bạn đã báo cáo và phản hồi của cán bộ."
+        "Trạng thái xử lý, nội dung bạn đã góp ý và phản hồi của cán bộ."
       ),
       fieldStep(
         TOUR_ANCHORS.ticketDetailContent,
         "Nội dung đã gửi",
-        "Loại vấn đề, mô tả của bạn, câu hỏi gốc và câu trả lời bị báo cáo."
+        "Loại vấn đề, mô tả của bạn, câu hỏi gốc và câu trả lời được góp ý."
       ),
       fieldStep(
         TOUR_ANCHORS.ticketDetailResolution,

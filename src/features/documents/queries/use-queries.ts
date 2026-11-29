@@ -5,6 +5,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 
+import type { DocumentListFilters } from "@/features/documents/api/document-api"
 import { documentChunksApi } from "@/features/documents/api/document-chunks-api"
 import { documentKeys } from "@/features/documents/queries/keys"
 import { documentOptions } from "@/features/documents/queries/options"
@@ -16,9 +17,13 @@ export function useDocumentQuery(id: string | undefined) {
   })
 }
 
-export function useDocumentsQuery(page: number, limit: number) {
+export function useDocumentsQuery(
+  page: number,
+  limit: number,
+  filters: DocumentListFilters = {}
+) {
   return useQuery({
-    ...documentOptions.list(page, limit),
+    ...documentOptions.list(page, limit, filters),
     placeholderData: keepPreviousData,
   })
 }

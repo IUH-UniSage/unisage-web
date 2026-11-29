@@ -96,7 +96,7 @@ describe("SharedConversationView", () => {
     // No composer, no report/feedback buttons.
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument()
     expect(
-      screen.queryByRole("button", { name: "Báo cáo câu trả lời này" })
+      screen.queryByRole("button", { name: "Tạo yêu cầu hỗ trợ" })
     ).not.toBeInTheDocument()
     expect(
       screen.getByRole("button", { name: "Tiếp tục cuộc trò chuyện" })

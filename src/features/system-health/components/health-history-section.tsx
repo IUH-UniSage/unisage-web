@@ -122,7 +122,7 @@ export function HealthHistorySection() {
             </div>
             <div
               {...tourAnchor(TOUR_ANCHORS.mobileList)}
-              className="grid gap-3 p-3 md:hidden"
+              className="grid grid-cols-1 gap-3 p-3 md:hidden"
             >
               {rows.map((row) => (
                 <article className="rounded-xl border p-4" key={row.checkedAt}>

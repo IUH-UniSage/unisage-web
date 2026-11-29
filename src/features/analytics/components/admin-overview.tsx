@@ -118,7 +118,7 @@ function PageHeader({ summary }: { summary: DashboardSummary | undefined }) {
         </p>
       </div>
       {summary ? (
-        <div className="flex items-center gap-2 self-start rounded-full border bg-card px-3 py-2 text-xs text-muted-foreground sm:self-auto">
+        <div className="flex shrink-0 items-center gap-2 self-start rounded-full border bg-card px-3 py-2 text-xs whitespace-nowrap text-muted-foreground sm:self-auto">
           <span
             aria-hidden="true"
             className={cn(

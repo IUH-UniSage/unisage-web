@@ -23,6 +23,7 @@ import { Link, useNavigate } from "react-router-dom"
 import { BrandMark } from "@/components/shared/brand/brand-mark"
 import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog"
 import { UserAvatar } from "@/components/shared/navigation/user-avatar"
+import { LoginRequiredDialog } from "@/components/shared/dialog/login-required-dialog"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -43,10 +44,7 @@ import { chatConversationPath, ROUTES } from "@/constants/paths"
 import { TOUR_ANCHORS, tourAnchor } from "@/constants/tour-anchors"
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import type { Conversation } from "@/features/chat/schemas/chat-schemas"
-import {
-  ambiguousTitleHints,
-  splitPinned,
-} from "@/features/chat/utils/conversation-list"
+import { splitPinned } from "@/features/chat/utils/conversation-list"
 import { ChangePasswordDialog } from "@/features/profile/components/change-password-dialog"
 import { cn } from "@/lib/utils"
 
@@ -84,11 +82,20 @@ export function CollapsedHistoryRail({
   onOpenSearch,
 }: CollapsedHistoryRailProps) {
   const { session, status } = useAuth()
-  const navigate = useNavigate()
   const isGuest = status === "unauthenticated"
+  const [isLoginOpen, setIsLoginOpen] = useState(false)
 
   return (
     <TooltipProvider delayDuration={150}>
+      <LoginRequiredDialog
+        onOpenChange={setIsLoginOpen}
+        open={isLoginOpen}
+        prompt={{
+          action: "Đăng nhập để lưu lịch sử",
+          description: "Giữ lại các đoạn chat và xem nguồn tài liệu chi tiết.",
+          title: "Đừng để mất cuộc trò chuyện",
+        }}
+      />
       <div className="flex h-full min-h-0 flex-col items-center justify-between py-3">
         {/* Top action icons (Exact ChatGPT collapsed rail with hover morph) */}
         <div className="flex flex-col items-center gap-2">
@@ -127,7 +134,7 @@ export function CollapsedHistoryRail({
                 className={cn(
                   "size-9 cursor-pointer rounded-xl transition-colors",
                   !activeConversationId
-                    ? "bg-neutral-200/80 text-foreground hover:bg-neutral-200/90 dark:bg-neutral-800/80 dark:text-white dark:hover:bg-neutral-800"
+                    ? "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                     : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                 )}
                 onClick={onNewConversation}
@@ -192,7 +199,7 @@ export function CollapsedHistoryRail({
                   ? "rounded-xl text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                   : "rounded-full"
               )}
-              onClick={isGuest ? () => void navigate(ROUTES.signIn) : onExpand}
+              onClick={isGuest ? () => setIsLoginOpen(true) : onExpand}
               size="icon"
               variant="ghost"
             >
@@ -241,10 +248,10 @@ export function ConversationHistory({
   const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false)
   const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false)
   const isGuest = status === "unauthenticated"
+  const [isLoginOpen, setIsLoginOpen] = useState(false)
   const canDeleteAll =
     !isGuest && !!onDeleteAllConversations && conversations.length > 0
   const { pinned, recent } = splitPinned(conversations)
-  const titleHints = ambiguousTitleHints(conversations)
 
   const confirmDeleteAll = async () => {
     if (!onDeleteAllConversations) return
@@ -267,7 +274,16 @@ export function ConversationHistory({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-muted/40 dark:bg-muted/15">
+    <div className="flex h-full min-h-0 flex-col bg-secondary/40 xl:bg-transparent dark:bg-muted/15 xl:dark:bg-transparent">
+      <LoginRequiredDialog
+        onOpenChange={setIsLoginOpen}
+        open={isLoginOpen}
+        prompt={{
+          action: "Đăng nhập để lưu lịch sử",
+          description: "Giữ lại các đoạn chat và xem nguồn tài liệu chi tiết.",
+          title: "Đừng để mất cuộc trò chuyện",
+        }}
+      />
       {/* Top Header: Brand + Search dialog trigger + Close (Unified 10px container padding, 8px inner padding) */}
       <div className="flex h-14 shrink-0 items-center justify-between px-2.5">
         <Link
@@ -314,7 +330,7 @@ export function ConversationHistory({
           className={cn(
             "h-10 w-full cursor-pointer justify-start gap-2.5 rounded-xl px-2 text-sm font-medium transition-colors",
             !activeConversationId
-              ? "bg-neutral-200/80 font-medium text-foreground hover:bg-neutral-200/90 dark:bg-neutral-800/80 dark:text-white dark:hover:bg-neutral-800"
+              ? "bg-secondary font-medium text-secondary-foreground hover:bg-secondary/80"
               : "text-foreground/80 hover:bg-neutral-200/50 hover:text-foreground dark:text-neutral-300 dark:hover:bg-neutral-800/50 dark:hover:text-white"
           )}
           onClick={onNewConversation}
@@ -333,14 +349,13 @@ export function ConversationHistory({
         <div className="w-full min-w-0 px-2.5 py-2">
           {pinned.length ? (
             <div className="mb-4 min-w-0">
-              <p className="mb-2 px-2 text-[11px] font-semibold tracking-wider text-muted-foreground/80 uppercase dark:text-neutral-400">
+              <p className="mb-2 px-2 text-[11px] font-semibold tracking-wider text-primary uppercase dark:text-info">
                 Đã ghim
               </p>
               <div className="min-w-0 space-y-0.5">
                 {pinned.map((conversation) => (
                   <ConversationRow
                     conversation={conversation}
-                    hint={titleHints[conversation.id]}
                     isActive={conversation.id === activeConversationId}
                     key={conversation.id}
                     onDelete={onDeleteConversation}
@@ -353,7 +368,7 @@ export function ConversationHistory({
             </div>
           ) : null}
           <div className="mb-2 flex items-center justify-between gap-2 px-2">
-            <span className="text-[11px] font-semibold tracking-wider text-muted-foreground/80 uppercase dark:text-neutral-400">
+            <span className="text-[11px] font-semibold tracking-wider text-primary uppercase dark:text-info">
               Gần đây
             </span>
             {canDeleteAll ? (
@@ -373,7 +388,6 @@ export function ConversationHistory({
               {recent.map((conversation) => (
                 <ConversationRow
                   conversation={conversation}
-                  hint={titleHints[conversation.id]}
                   isActive={conversation.id === activeConversationId}
                   key={conversation.id}
                   onDelete={onDeleteConversation}
@@ -418,7 +432,7 @@ export function ConversationHistory({
             </p>
             <Button
               className="mt-3 w-full cursor-pointer rounded-full"
-              onClick={() => void navigate(ROUTES.signIn)}
+              onClick={() => setIsLoginOpen(true)}
               size="sm"
             >
               Đăng nhập
@@ -530,7 +544,6 @@ const LONG_PRESS_MS = 500
 type ConversationRowProps = {
   conversation: Conversation
   // Shown when another title starts the same way (they'd truncate identically).
-  hint?: string
   isActive: boolean
   onDelete: (id: string) => void
   onSelect: (id: string) => void
@@ -540,7 +553,6 @@ type ConversationRowProps = {
 
 function ConversationRow({
   conversation,
-  hint,
   isActive,
   onDelete,
   onSelect,
@@ -586,7 +598,7 @@ function ConversationRow({
       className={cn(
         "group flex w-full max-w-full min-w-0 items-center overflow-hidden rounded-xl transition-colors",
         isActive
-          ? "bg-neutral-200/80 font-medium text-foreground hover:bg-neutral-200/90 dark:bg-neutral-800/80 dark:text-white dark:hover:bg-neutral-800"
+          ? "bg-secondary font-medium text-secondary-foreground hover:bg-secondary/80"
           : "text-foreground/80 hover:bg-neutral-200/50 hover:text-foreground dark:text-neutral-300 dark:hover:bg-neutral-800/50 dark:hover:text-white"
       )}
     >
@@ -615,11 +627,6 @@ function ConversationRow({
         <span className="block min-w-0 flex-1 truncate text-sm">
           {conversation.title}
         </span>
-        {hint ? (
-          <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
-            {hint}
-          </span>
-        ) : null}
       </Link>
 
       <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
@@ -641,7 +648,7 @@ function ConversationRow({
               <MoreHorizontal aria-hidden="true" className="size-4" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-44">
+          <DropdownMenuContent align="end" className="min-w-44">
             {onTogglePin ? (
               <DropdownMenuItem onSelect={() => onTogglePin(conversation)}>
                 {isPinned ? (

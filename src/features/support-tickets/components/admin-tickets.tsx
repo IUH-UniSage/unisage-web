@@ -76,6 +76,7 @@ export function AdminTickets() {
         ),
         header: "Tiêu đề",
         id: "title",
+        meta: { className: "min-w-56 whitespace-normal" },
       },
       {
         cell: ({ row }) => (
@@ -149,7 +150,7 @@ export function AdminTickets() {
         </p>
         <h1 className="mt-1 text-2xl font-bold md:text-3xl">Yêu cầu hỗ trợ</h1>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Các câu trả lời của trợ lý mà người dùng báo cáo. Xem chi tiết, đổi
+          Các câu trả lời của trợ lý mà người dùng góp ý. Xem chi tiết, đổi
           trạng thái và phản hồi cho người gửi.
         </p>
       </div>
@@ -224,7 +225,7 @@ export function AdminTickets() {
             description={
               isFiltered
                 ? "Thử đổi hoặc đặt lại bộ lọc."
-                : "Chưa có người dùng nào báo cáo câu trả lời."
+                : "Chưa có người dùng nào góp ý câu trả lời."
             }
             title="Không có yêu cầu hỗ trợ nào"
           />
@@ -239,7 +240,7 @@ export function AdminTickets() {
             </div>
             <div
               {...tourAnchor(TOUR_ANCHORS.mobileList)}
-              className="grid gap-3 p-3 md:hidden"
+              className="grid grid-cols-1 gap-3 p-3 md:hidden"
             >
               {tickets.map((ticket) => (
                 <article className="rounded-xl border p-4" key={ticket.id}>

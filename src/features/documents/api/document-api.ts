@@ -35,6 +35,14 @@ function toFormData(input: DocumentFormValues): FormData {
   return formData
 }
 
+/** Server-side filters for GET /documents; omitted fields don't filter. */
+export type DocumentListFilters = {
+  categoryId?: string
+  departmentId?: string
+  q?: string
+  status?: DocStatus
+}
+
 export const documentApi = {
   async createDocument(input: DocumentFormValues): Promise<Document> {
     const response = await httpClient.post<ApiResponse<Document>>(
@@ -62,10 +70,14 @@ export const documentApi = {
     return readSuccessData(response.data, documentSchema)
   },
 
-  async getDocuments(page: number, limit: number): Promise<DocumentPage> {
+  async getDocuments(
+    page: number,
+    limit: number,
+    filters: DocumentListFilters = {}
+  ): Promise<DocumentPage> {
     const response = await httpClient.get<ApiResponse<DocumentPage>>(
       API_ENDPOINTS.documents.documents,
-      { params: { limit, page } }
+      { params: { ...filters, limit, page } }
     )
 
     return readSuccessData(response.data, documentPageSchema)

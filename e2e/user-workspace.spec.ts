@@ -34,7 +34,7 @@ test("uses a dedicated chat shell and keeps the composer visible", async ({
     })
   ).toHaveCount(0)
   await expect(
-    page.getByText("Trường Đại học Công nghiệp Thành phố Hồ Chí Minh")
+    page.getByText("UniSage · Hỏi đúng nguồn, hiểu đúng quy định")
   ).toHaveCount(0)
   await expect(page.getByRole("link", { name: "Về trang chủ" })).toBeVisible()
   await expect(

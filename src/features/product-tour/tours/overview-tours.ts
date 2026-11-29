@@ -257,7 +257,7 @@ export const CLIENT_OVERVIEW_STOPS: readonly OverviewStop[] = [
     steps: [
       headerStep(
         "Yêu cầu hỗ trợ",
-        "Khi một câu trả lời sai, bấm biểu tượng lá cờ dưới câu trả lời đó để báo cáo. Báo cáo được gửi tới cán bộ và theo dõi tại đây."
+        "Khi một câu trả lời sai, chọn nút “Tạo yêu cầu hỗ trợ” dưới câu trả lời đó. Yêu cầu được gửi tới cán bộ và theo dõi tại đây."
       ),
       fieldStep(
         TOUR_ANCHORS.myTicketList,

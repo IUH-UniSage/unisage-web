@@ -220,7 +220,7 @@ function MarkdownTable({
             <tr className="bg-muted/50">
               {header.map((cell, index) => (
                 <th
-                  className="border-b border-border px-3 py-2 text-left font-semibold text-foreground"
+                  className="min-w-24 border-b border-border px-3 py-2 text-left font-semibold text-foreground"
                   key={index}
                 >
                   {renderInline(cell)}
@@ -234,7 +234,7 @@ function MarkdownTable({
             <tr className="border-b border-border last:border-0" key={rowIndex}>
               {row.map((cell, cellIndex) => (
                 <td
-                  className="px-3 py-2 align-top text-foreground"
+                  className="min-w-24 px-3 py-2 align-top text-foreground"
                   key={cellIndex}
                 >
                   {renderInline(cell)}
@@ -416,10 +416,10 @@ function renderLine(rawLine: string, index: number): React.ReactNode {
     const isNumber = /^\d+[.)]/.test(bullet)
     const content = listMatch[3]
 
-    // Nested sub-bullets (indented in the source) sit one level deeper
-    // than top-level numbered steps, so they read as belonging under
-    // the step instead of lining up flush with it.
-    const isNested = indent.length > 0 && !isNumber
+    // Indented items (bullets or a numbered sub-list) sit one level deeper, so
+    // they read as belonging under the item above instead of lining up flush
+    // with it. A number needs two spaces: one stray space is not nesting.
+    const isNested = indent.length >= (isNumber ? 2 : 1)
 
     return (
       <div
@@ -430,7 +430,7 @@ function renderLine(rawLine: string, index: number): React.ReactNode {
         key={index}
       >
         {isNumber ? (
-          <span className="shrink-0 leading-[1.7] font-medium text-foreground select-none">
+          <span className="shrink-0 leading-[1.7] text-foreground tabular-nums select-none">
             {bullet}
           </span>
         ) : (

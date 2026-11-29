@@ -208,7 +208,7 @@ export function ChatPage({ sharedContent }: ChatPageProps = {}) {
         {/* Left Sidebar with Resizable Drag Handle (<->) */}
         <aside
           className={cn(
-            "relative hidden h-full min-h-0 shrink-0 flex-col overflow-hidden border-r border-border/40 bg-muted/40 transition-[width] duration-150 select-none xl:flex dark:border-white/[0.06] dark:bg-muted/15",
+            "relative hidden h-full min-h-0 shrink-0 flex-col overflow-hidden border-r border-border/40 bg-secondary/40 transition-[width] duration-150 select-none xl:flex dark:border-white/[0.06] dark:bg-muted/15",
             isResizing && "transition-none"
           )}
           style={{

@@ -217,7 +217,7 @@ export function ChatComposer({
       <form
         {...tourAnchor(TOUR_ANCHORS.chatComposer)}
         className={cn(
-          "relative mx-auto flex max-w-3xl items-end gap-2 rounded-[26px] border border-border/60 bg-muted/60 py-1.5 pr-3 pl-5 shadow-sm transition-[border-color,box-shadow,height,border-radius] dark:border-white/10 dark:bg-muted/60",
+          "relative mx-auto flex max-w-3xl items-end gap-2 rounded-[26px] border border-primary/30 bg-card py-1.5 pr-3 pl-5 shadow-sm transition-[border-color,box-shadow,height,border-radius] focus-within:border-primary dark:border-white/10 dark:bg-muted/60",
           centered && "shadow-md dark:shadow-[0_12px_36px_rgb(0_0_0_/_0.3)]",
           isExpanded && "rounded-3xl p-3.5 shadow-xl",
           // Dictating: transcript on top, [cancel | waveform | confirm] row below.
@@ -343,8 +343,7 @@ export function ChatComposer({
             aria-label="Gửi tin nhắn"
             className={cn(
               "mb-0.5 flex size-8.5 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground transition-all",
-              !hasValue &&
-                "cursor-not-allowed bg-muted-foreground/40 text-muted-foreground opacity-40 dark:bg-neutral-700 dark:text-neutral-400"
+              !hasValue && "cursor-not-allowed opacity-40"
             )}
             disabled={disabled || !hasValue}
             onClick={submit}
