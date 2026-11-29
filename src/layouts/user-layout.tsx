@@ -1,5 +1,5 @@
 import { LayoutDashboard, Menu, UserRound } from "lucide-react"
-import { Link, Outlet, useLocation } from "react-router-dom"
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 
 import { BrandLogo } from "@/components/shared/brand/brand-logo"
 import { ThemeToggle } from "@/components/shared/theme-toggle"
@@ -47,11 +47,13 @@ function UserNavigation({ mobile = false }: { mobile?: boolean }) {
       >
         {userNavigation.map((item) => (
           <li key={item.label}>
-            <Link
+            {/* NavLink sets aria-current="page" on the section being viewed, detail pages
+                included; the active look hangs off that attribute. */}
+            <NavLink
               className={
                 mobile
-                  ? "flex min-h-14 items-center border-b border-primary/10 px-5 text-[14px] font-semibold text-primary uppercase transition-colors hover:bg-secondary hover:text-primary dark:text-white/82 dark:hover:bg-white/8"
-                  : "flex h-11 items-center px-3 text-[14px] font-semibold whitespace-nowrap text-primary uppercase transition-colors hover:bg-primary hover:text-knowledge focus-visible:bg-primary focus-visible:text-knowledge xl:px-4 dark:text-white/82"
+                  ? "flex min-h-14 items-center border-b border-primary/10 px-5 text-[14px] font-semibold text-primary uppercase transition-colors hover:bg-secondary hover:text-primary aria-[current=page]:border-l-4 aria-[current=page]:border-l-primary aria-[current=page]:bg-secondary dark:text-white/82 dark:hover:bg-white/8 dark:aria-[current=page]:bg-white/8"
+                  : "flex h-11 items-center px-3 text-[14px] font-semibold whitespace-nowrap text-primary uppercase transition-colors hover:bg-primary hover:text-knowledge focus-visible:bg-primary focus-visible:text-knowledge aria-[current=page]:bg-primary aria-[current=page]:text-knowledge xl:px-4 dark:text-white/82"
               }
               to={item.to}
             >
@@ -61,7 +63,7 @@ function UserNavigation({ mobile = false }: { mobile?: boolean }) {
                   Sắp ra mắt
                 </span>
               ) : null}
-            </Link>
+            </NavLink>
           </li>
         ))}
       </ul>
