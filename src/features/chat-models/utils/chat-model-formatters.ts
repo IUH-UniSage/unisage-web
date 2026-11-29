@@ -23,7 +23,7 @@ export function getSourceTypeLabel(sourceType: ChatModelSourceType): string {
 const PURPOSE_LABELS = {
   CHAT: "Chat",
   EMBEDDING: "Embedding",
-  EXTRACTION: "Trích xuất",
+  EXTRACTION: "Extraction",
   RERANK: "Rerank",
 } as const satisfies Record<ChatModelPurpose, string>
 
