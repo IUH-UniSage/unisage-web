@@ -3,7 +3,7 @@ import type { UsagePurpose } from "@/features/cost-management/schemas/cost-manag
 const PURPOSE_LABELS = {
   CHAT: "Chat",
   EMBEDDING: "Embedding",
-  EXTRACTION: "Trích xuất",
+  EXTRACTION: "Extraction",
   INGEST: "Ingest tài liệu",
   SEMANTIC_CHUNKING: "Chia đoạn (semantic)",
 } as const satisfies Record<UsagePurpose, string>
