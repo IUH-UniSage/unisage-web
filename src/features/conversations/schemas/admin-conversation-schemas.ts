@@ -1,6 +1,10 @@
 import { z } from "zod"
 
 import { messageSchema } from "@/features/chat/schemas/chat-schemas"
+import {
+  ticketContextChunkSchema,
+  ticketWebSourceSchema,
+} from "@/features/support-tickets/schemas/ticket-schemas"
 
 // Mirrors the backend `/admin/conversations` responses.
 export const adminConversationSchema = z.object({
@@ -49,3 +53,53 @@ export const adminConversationDetailSchema = z.object({
 export type AdminConversationDetail = z.infer<
   typeof adminConversationDetailSchema
 >
+
+// GET /admin/conversations/{id}/trace. Permissions are the current ones.
+export const documentAccessSchema = z.object({
+  allowed: z.boolean(),
+  deleted: z.boolean(),
+  departmentName: z.string().nullish(),
+  documentId: z.string(),
+  found: z.boolean(),
+  isPublic: z.boolean(),
+  minAccessLevel: z.number().int().nullish(),
+  reason: z.enum([
+    "PUBLIC",
+    "SUPER_ADMIN",
+    "DEPARTMENT_GRANTED",
+    "GUEST_NOT_PUBLIC",
+    "NO_DEPARTMENT_GRANT",
+    "LEVEL_TOO_LOW",
+    "DOCUMENT_NOT_FOUND",
+  ]),
+  status: z.string().nullish(),
+  title: z.string().nullish(),
+})
+
+export type DocumentAccess = z.infer<typeof documentAccessSchema>
+
+export const conversationTraceSchema = z.object({
+  answers: z.array(
+    z.object({
+      chunks: z.array(ticketContextChunkSchema),
+      messageId: z.uuid(),
+      traceId: z.string().nullish(),
+      webSources: z.array(ticketWebSourceSchema),
+    })
+  ),
+  documents: z.array(documentAccessSchema),
+  owner: z.object({
+    departments: z.array(
+      z.object({
+        accessLevel: z.number().int(),
+        departmentId: z.string(),
+        departmentName: z.string(),
+      })
+    ),
+    guest: z.boolean(),
+    roleName: z.string().nullish(),
+    superAdmin: z.boolean(),
+  }),
+})
+
+export type ConversationTrace = z.infer<typeof conversationTraceSchema>

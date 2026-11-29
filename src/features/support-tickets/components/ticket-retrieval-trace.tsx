@@ -29,14 +29,19 @@ const WEB_SOURCE_TYPE = "WEB"
 // A ticket on an answer stored before the agent pushed traces has no context
 // lists: fall back to what the answer cites ([n] markers), so staff still see
 // the sources - without chunk text, scores or the uncited ones.
-function chunksOf(ticket: TicketDetail): TicketContextChunk[] {
+export type RetrievalSources = Pick<
+  TicketDetail,
+  "citations" | "contextChunks" | "webSources"
+>
+
+function chunksOf(ticket: RetrievalSources): TicketContextChunk[] {
   if (ticket.contextChunks) return ticket.contextChunks
   return (ticket.citations ?? [])
     .filter((citation) => citation.sourceType !== WEB_SOURCE_TYPE)
     .map((citation) => ({ ...citation, cited: true }))
 }
 
-function webSourcesOf(ticket: TicketDetail): TicketWebSource[] {
+function webSourcesOf(ticket: RetrievalSources): TicketWebSource[] {
   if (ticket.webSources) return ticket.webSources
   return (ticket.citations ?? [])
     .filter((citation) => citation.sourceType === WEB_SOURCE_TYPE)
@@ -125,7 +130,7 @@ function TraceCard({
   )
 }
 
-function LegacyNotice({ ticket }: { ticket: TicketDetail }) {
+function LegacyNotice({ ticket }: { ticket: RetrievalSources }) {
   if (ticket.contextChunks || ticket.webSources) return null
   return (
     <p className="mb-3 rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
@@ -143,7 +148,15 @@ function EmptyList({ children }: { children: ReactNode }) {
   )
 }
 
-export function TicketContextChunks({ ticket }: { ticket: TicketDetail }) {
+export function TicketContextChunks({
+  renderChunkBadge,
+  renderChunkDetail,
+  ticket,
+}: {
+  renderChunkBadge?: (chunk: TicketContextChunk) => ReactNode
+  renderChunkDetail?: (chunk: TicketContextChunk) => ReactNode
+  ticket: RetrievalSources
+}) {
   const chunks = chunksOf(ticket)
   const citedCount = chunks.filter((chunk) => chunk.cited).length
 
@@ -168,9 +181,9 @@ export function TicketContextChunks({ ticket }: { ticket: TicketDetail }) {
               value={chunk.chunkId ?? String(position)}
             >
               <AccordionTrigger className="gap-3 py-3 hover:no-underline">
-                <div className="flex min-w-0 flex-1 items-start gap-2">
+                <div className="flex min-w-0 flex-1 flex-wrap items-start gap-2">
                   <IndexBadge index={chunk.index} />
-                  <div className="min-w-0 flex-1 space-y-1">
+                  <div className="min-w-40 flex-1 space-y-1">
                     <p className="font-semibold break-words">
                       {chunk.title || "Tài liệu không tên"}
                     </p>
@@ -183,6 +196,7 @@ export function TicketContextChunks({ ticket }: { ticket: TicketDetail }) {
                       ]}
                     />
                   </div>
+                  {renderChunkBadge?.(chunk)}
                   <CitedBadge cited={chunk.cited} />
                 </div>
               </AccordionTrigger>
@@ -192,6 +206,7 @@ export function TicketContextChunks({ ticket }: { ticket: TicketDetail }) {
                     {chunk.headingPath.join(" › ")}
                   </p>
                 ) : null}
+                {renderChunkDetail?.(chunk)}
                 <SourceText text={chunk.content} />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                   {chunk.chunkId ? (
@@ -218,7 +233,7 @@ export function TicketContextChunks({ ticket }: { ticket: TicketDetail }) {
   )
 }
 
-export function TicketWebSources({ ticket }: { ticket: TicketDetail }) {
+export function TicketWebSources({ ticket }: { ticket: RetrievalSources }) {
   const pages = webSourcesOf(ticket)
   const citedCount = pages.filter((page) => page.cited).length
 

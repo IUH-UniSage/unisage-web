@@ -10,6 +10,8 @@ export const adminConversationKeys = {
   all: ["admin-conversations"] as const,
   detail: (conversationId: string) =>
     [...adminConversationKeys.all, "detail", conversationId] as const,
+  trace: (conversationId: string) =>
+    [...adminConversationKeys.all, "trace", conversationId] as const,
   list: (params: AdminConversationsParams) =>
     [...adminConversationKeys.all, "list", params] as const,
 }
@@ -29,6 +31,15 @@ export function useAdminConversationQuery(conversationId: string) {
     enabled: Boolean(conversationId),
     queryFn: () => adminConversationApi.getConversation(conversationId),
     queryKey: adminConversationKeys.detail(conversationId),
+  })
+}
+
+export function useAdminConversationTraceQuery(conversationId: string) {
+  return useQuery({
+    ...QUERY_POLICIES.detail,
+    enabled: Boolean(conversationId),
+    queryFn: () => adminConversationApi.getTrace(conversationId),
+    queryKey: adminConversationKeys.trace(conversationId),
   })
 }
 

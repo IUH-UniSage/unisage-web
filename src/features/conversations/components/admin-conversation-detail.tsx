@@ -1,9 +1,10 @@
 import { ArrowLeft } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ROUTES } from "@/constants/paths"
 import { ReadOnlyConversation } from "@/features/chat/components/chat-conversation-content"
 import { CitationDrawer } from "@/features/chat/components/citation-drawer"
@@ -12,6 +13,7 @@ import {
   sameDocumentCitations,
   webCitationUrl,
 } from "@/features/chat/utils/citations"
+import { AdminConversationTrace } from "@/features/conversations/components/admin-conversation-trace"
 import { useAdminConversationQuery } from "@/features/conversations/queries/admin"
 import { formatDateTime } from "@/utils/date"
 import { getErrorMessage } from "@/utils/error-handler"
@@ -24,6 +26,10 @@ export function AdminConversationDetail({
 }) {
   const { data, error, isPending } = useAdminConversationQuery(conversationId)
   const [activeCitation, setActiveCitation] = useState<Citation | null>(null)
+
+  // In the URL, so a trace being debugged can be reloaded or sent to someone.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab = searchParams.get("tab") === "trace" ? "trace" : "chat"
 
   const openCitation = (citation: Citation) => {
     const url = webCitationUrl(citation)
@@ -75,19 +81,40 @@ export function AdminConversationDetail({
                 : null}
             </p>
           </div>
-          <div className="rounded-xl border bg-background">
-            {data.messages.length === 0 ? (
-              <p className="p-6 text-center text-sm text-muted-foreground">
-                Hội thoại chưa có tin nhắn nào.
-              </p>
-            ) : (
-              <ReadOnlyConversation
-                header={null}
+          <Tabs
+            onValueChange={(value) =>
+              setSearchParams(value === "trace" ? { tab: value } : {}, {
+                replace: true,
+              })
+            }
+            value={tab}
+          >
+            <TabsList>
+              <TabsTrigger value="chat">Hội thoại</TabsTrigger>
+              <TabsTrigger value="trace">Truy vết</TabsTrigger>
+            </TabsList>
+            <TabsContent value="chat">
+              <div className="rounded-xl border bg-background">
+                {data.messages.length === 0 ? (
+                  <p className="p-6 text-center text-sm text-muted-foreground">
+                    Hội thoại chưa có tin nhắn nào.
+                  </p>
+                ) : (
+                  <ReadOnlyConversation
+                    header={null}
+                    messages={data.messages}
+                    onOpenCitation={openCitation}
+                  />
+                )}
+              </div>
+            </TabsContent>
+            <TabsContent value="trace">
+              <AdminConversationTrace
+                conversationId={conversationId}
                 messages={data.messages}
-                onOpenCitation={openCitation}
               />
-            )}
-          </div>
+            </TabsContent>
+          </Tabs>
           <CitationDrawer
             citation={activeCitation}
             onClose={() => setActiveCitation(null)}
