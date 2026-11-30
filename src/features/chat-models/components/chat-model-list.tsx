@@ -233,10 +233,13 @@ function ChatModelCard({
 
   return (
     <article
-      className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card p-4.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:border-white/10 dark:bg-card"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-border/70 bg-card p-4.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:border-white/10 dark:bg-card"
       onClick={() => onDetail(chatModel)}
     >
-      <div className="space-y-3.5">
+      {/* flex-1 takes the spare height so the action row and footer below always sit at the
+          bottom edge, aligned across cards whatever optional blocks (pending change, failed
+          verification, last error) a card shows. */}
+      <div className="flex-1 space-y-3.5">
         {/* Header: Icon + Title + Action Menu */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
