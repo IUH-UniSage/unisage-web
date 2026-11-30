@@ -16,10 +16,19 @@ const RECONNECT_MAX_MS = 15_000
 // WebSocket sends matching-domain cookies automatically on the handshake,
 // so this authenticates the same way any other request does - no token
 // plumbing here.
-function eventsWsUrl(): string {
-  const base =
-    aiHttpClient.defaults.baseURL ?? "http://localhost:8400/api/v1/ai"
-  return `${base.replace(/^http/, "ws")}/ingestion/events`
+//
+// The AI base URL may be absolute (`http://localhost:8400/api/v1/ai`) or
+// relative to the page (`/api/v1/ai`, the same-origin production build).
+// Resolve it against the page URL, then switch the scheme to ws/wss.
+export function eventsWsUrl(
+  base: string = aiHttpClient.defaults.baseURL ??
+    "http://localhost:8400/api/v1/ai",
+  pageUrl: string = window.location.href
+): string {
+  const url = new URL(base, pageUrl)
+  url.protocol = url.protocol === "https:" ? "wss:" : "ws:"
+  url.pathname = `${url.pathname.replace(/\/$/, "")}/ingestion/events`
+  return url.toString()
 }
 
 export type IngestionEventsConnection = {
