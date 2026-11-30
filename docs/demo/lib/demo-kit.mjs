@@ -12,7 +12,10 @@ import { chromium } from "@playwright/test"
 export const BASE = "http://localhost:5173"
 export const API = "http://localhost:8400/api/v1/master"
 
-const WEB_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..")
+const WEB_ROOT = path.resolve(
+  path.dirname(new URL(import.meta.url).pathname),
+  "../../.."
+)
 
 /**
  * A secret for the demo scripts: the environment first, else unisage-web's .env.local / .env
@@ -23,11 +26,15 @@ export function secret(name) {
   for (const file of [".env.local", ".env"]) {
     const full = path.join(WEB_ROOT, file)
     if (!fs.existsSync(full)) continue
-    const match = fs.readFileSync(full, "utf8").match(new RegExp(`^${name}=(.*)$`, "m"))
+    const match = fs
+      .readFileSync(full, "utf8")
+      .match(new RegExp(`^${name}=(.*)$`, "m"))
     const value = match?.[1]?.trim().replace(/^["']|["']$/g, "")
     if (value) return value
   }
-  throw new Error(`${name} is not set (environment, .env.local or .env of unisage-web)`)
+  throw new Error(
+    `${name} is not set (environment, .env.local or .env of unisage-web)`
+  )
 }
 
 // Local test-lab accounts (passwords in .env.local: DEMO_TEST_PASSWORD, DEMO_ADMIN_PASSWORD).
@@ -53,7 +60,10 @@ function installOverlay() {
     const el = document.createElement("div")
     el.id = ROOT
     Object.assign(el.style, {
-      position: "fixed", inset: "0", zIndex: "2147483647", pointerEvents: "none",
+      position: "fixed",
+      inset: "0",
+      zIndex: "2147483647",
+      pointerEvents: "none",
       fontFamily: "Inter, 'Segoe UI', Roboto, Arial, sans-serif",
     })
     document.body.appendChild(el)
@@ -71,14 +81,25 @@ function installOverlay() {
     const el = document.createElement("div")
     el.id = LABEL
     Object.assign(el.style, {
-      position: "fixed", top: "12px", left: "50%", transform: "translateX(-50%)",
-      zIndex: "2147483646", pointerEvents: "none", background: "#1f3f94", color: "#fff",
-      borderRadius: "12px", padding: "8px 18px", textAlign: "center",
+      position: "fixed",
+      top: "12px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      zIndex: "2147483646",
+      pointerEvents: "none",
+      background: "#1f3f94",
+      color: "#fff",
+      borderRadius: "12px",
+      padding: "8px 18px",
+      textAlign: "center",
       boxShadow: "0 8px 24px rgba(15,23,42,.3)",
       fontFamily: "Inter, 'Segoe UI', Roboto, Arial, sans-serif",
     })
-    el.innerHTML = `<div style="font-size:16px;font-weight:700">${title}</div>` +
-      (sub ? `<div style="font-size:13px;opacity:.9;margin-top:2px">${sub}</div>` : "")
+    el.innerHTML =
+      `<div style="font-size:16px;font-weight:700">${title}</div>` +
+      (sub
+        ? `<div style="font-size:13px;opacity:.9;margin-top:2px">${sub}</div>`
+        : "")
     document.body.appendChild(el)
   }
   window.__demoLabel = (value) => {
@@ -86,7 +107,8 @@ function installOverlay() {
     else window.sessionStorage.removeItem(LABEL)
     drawLabel()
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", drawLabel)
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", drawLabel)
   else drawLabel()
   // Title cards are kept in sessionStorage too and redrawn on load: a reload under a card
   // (Vite's dependency re-optimisation, 25/11/2026) otherwise left the bare app page on screen.
@@ -104,7 +126,8 @@ function installOverlay() {
     const raw = window.sessionStorage.getItem(CARD)
     if (raw) drawCard(JSON.parse(raw))
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", redrawCard)
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", redrawCard)
   else redrawCard()
   // A short caption on the element about to be used (typed into, picked, clicked): unlike
   // a tooltip it has no step number and only explains the action.
@@ -114,9 +137,13 @@ function installOverlay() {
     const pad = 6
     const ring = document.createElement("div")
     Object.assign(ring.style, {
-      position: "absolute", left: `${box.x - pad}px`, top: `${box.y - pad}px`,
-      width: `${box.width + pad * 2}px`, height: `${box.height + pad * 2}px`,
-      border: "3px solid #f5b400", borderRadius: "10px",
+      position: "absolute",
+      left: `${box.x - pad}px`,
+      top: `${box.y - pad}px`,
+      width: `${box.width + pad * 2}px`,
+      height: `${box.height + pad * 2}px`,
+      border: "3px solid #f5b400",
+      borderRadius: "10px",
       boxShadow: "0 0 0 4px rgba(245,180,0,.25)",
     })
     el.appendChild(ring)
@@ -125,8 +152,14 @@ function installOverlay() {
     const vh = window.innerHeight
     const caption = document.createElement("div")
     Object.assign(caption.style, {
-      position: "absolute", maxWidth: "440px", background: "#0f172a", color: "#fff",
-      borderRadius: "10px", padding: "9px 14px", fontSize: "16px", lineHeight: "1.45",
+      position: "absolute",
+      maxWidth: "440px",
+      background: "#0f172a",
+      color: "#fff",
+      borderRadius: "10px",
+      padding: "9px 14px",
+      fontSize: "16px",
+      lineHeight: "1.45",
       boxShadow: "0 10px 28px rgba(15,23,42,.35)",
     })
     caption.innerHTML = text
@@ -136,7 +169,8 @@ function installOverlay() {
     const above = box.y - pad - 10 - height
     let top = below + height <= vh - 8 ? below : above >= 8 ? above : box.y
     let left = Math.min(Math.max(box.x, 16), vw - width - 16)
-    if (top === box.y) left = Math.min(box.x + box.width + pad + 12, vw - width - 16)
+    if (top === box.y)
+      left = Math.min(box.x + box.width + pad + 12, vw - width - 16)
     Object.assign(caption.style, { left: `${left}px`, top: `${top}px` })
   }
   function drawCard({ logo, title, lines, showLogo }) {
@@ -144,8 +178,12 @@ function installOverlay() {
     el.innerHTML = `
       <div style="position:absolute;inset:0;background:#1f3f94;display:flex;flex-direction:column;
                   align-items:center;justify-content:center;gap:26px;color:#fff;text-align:center">
-        ${showLogo ? `<img src="${logo}" style="width:560px;max-width:70vw;border-radius:14px;
-                  box-shadow:0 18px 50px rgba(0,0,0,.35)">` : ""}
+        ${
+          showLogo
+            ? `<img src="${logo}" style="width:560px;max-width:70vw;border-radius:14px;
+                  box-shadow:0 18px 50px rgba(0,0,0,.35)">`
+            : ""
+        }
         <div style="font-size:38px;font-weight:700">${title}</div>
         <div style="font-size:22px;line-height:1.65;max-width:${showLogo ? 960 : 1360}px;opacity:.95">${lines.join("<br>")}</div>
       </div>`
@@ -159,9 +197,13 @@ function installOverlay() {
     if (hasBox) {
       const ring = document.createElement("div")
       Object.assign(ring.style, {
-        position: "absolute", left: `${box.x - pad}px`, top: `${box.y - pad}px`,
-        width: `${box.width + pad * 2}px`, height: `${box.height + pad * 2}px`,
-        border: "3px solid #f5b400", borderRadius: "12px",
+        position: "absolute",
+        left: `${box.x - pad}px`,
+        top: `${box.y - pad}px`,
+        width: `${box.width + pad * 2}px`,
+        height: `${box.height + pad * 2}px`,
+        border: "3px solid #f5b400",
+        borderRadius: "12px",
         boxShadow: "0 0 0 9999px rgba(15,23,42,.22)",
       })
       el.appendChild(ring)
@@ -170,9 +212,15 @@ function installOverlay() {
     }
     const bubble = document.createElement("div")
     Object.assign(bubble.style, {
-      position: "absolute", background: "#fff", color: "#0f172a", borderRadius: "14px",
-      padding: "16px 18px", fontSize: "17px", lineHeight: "1.55",
-      boxShadow: "0 16px 40px rgba(15,23,42,.35)", borderTop: "5px solid #1f3f94",
+      position: "absolute",
+      background: "#fff",
+      color: "#0f172a",
+      borderRadius: "14px",
+      padding: "16px 18px",
+      fontSize: "17px",
+      lineHeight: "1.55",
+      boxShadow: "0 16px 40px rgba(15,23,42,.35)",
+      borderTop: "5px solid #1f3f94",
     })
     const bw = Math.min(390, vw - 32)
     bubble.style.width = `${bw}px`
@@ -187,16 +235,24 @@ function installOverlay() {
       // A long answer: the bubble goes beside it (right, else left - over the sidebar),
       // so the text being explained stays readable.
       const arrow = document.createElement("div")
-      Object.assign(arrow.style, { position: "absolute", width: "0", height: "0" })
+      Object.assign(arrow.style, {
+        position: "absolute",
+        width: "0",
+        height: "0",
+      })
       const rightRoom = vw - (box.x + box.width + pad + 18)
       const onRight = rightRoom >= bw + 16 || box.x - pad - 18 < bw + 16
       left = onRight
         ? Math.min(box.x + box.width + pad + 18, vw - bw - 16)
         : box.x - pad - 18 - bw
-      top = Math.min(Math.max(box.y + box.height / 2 - bh / 2, 16), vh - bh - 16)
+      top = Math.min(
+        Math.max(box.y + box.height / 2 - bh / 2, 16),
+        vh - bh - 16
+      )
       Object.assign(arrow.style, {
         top: `${top + 22}px`,
-        borderTop: "10px solid transparent", borderBottom: "10px solid transparent",
+        borderTop: "10px solid transparent",
+        borderBottom: "10px solid transparent",
         ...(onRight
           ? { left: `${left - 10}px`, borderRight: "10px solid #fff" }
           : { left: `${left + bw}px`, borderLeft: "10px solid #fff" }),
@@ -208,15 +264,26 @@ function installOverlay() {
       const below = box.y + box.height + pad + 18
       const above = box.y - pad - 18 - bh
       const arrow = document.createElement("div")
-      Object.assign(arrow.style, { position: "absolute", width: "0", height: "0" })
+      Object.assign(arrow.style, {
+        position: "absolute",
+        width: "0",
+        height: "0",
+      })
       if (below + bh <= vh - 8 || above >= 8) {
         const goBelow = below + bh <= vh - 8
         top = goBelow ? below : above
-        left = Math.min(Math.max(box.x + box.width / 2 - bw / 2, 16), vw - bw - 16)
-        const ax = Math.min(Math.max(box.x + box.width / 2, left + 24), left + bw - 24)
+        left = Math.min(
+          Math.max(box.x + box.width / 2 - bw / 2, 16),
+          vw - bw - 16
+        )
+        const ax = Math.min(
+          Math.max(box.x + box.width / 2, left + 24),
+          left + bw - 24
+        )
         Object.assign(arrow.style, {
           left: `${ax - 10}px`,
-          borderLeft: "10px solid transparent", borderRight: "10px solid transparent",
+          borderLeft: "10px solid transparent",
+          borderRight: "10px solid transparent",
           ...(goBelow
             ? { top: `${top - 10}px`, borderBottom: "10px solid #1f3f94" }
             : { top: `${top + bh}px`, borderTop: "10px solid #fff" }),
@@ -225,8 +292,10 @@ function installOverlay() {
         left = Math.min(box.x + box.width + pad + 18, vw - bw - 16)
         top = Math.min(Math.max(box.y + 24, 16), vh - bh - 16)
         Object.assign(arrow.style, {
-          left: `${left - 10}px`, top: `${top + 22}px`,
-          borderTop: "10px solid transparent", borderBottom: "10px solid transparent",
+          left: `${left - 10}px`,
+          top: `${top + 22}px`,
+          borderTop: "10px solid transparent",
+          borderBottom: "10px solid transparent",
           borderRight: "10px solid #fff",
         })
       }
@@ -251,12 +320,17 @@ export async function api(key, method, pathname, body) {
   const token = await tokenOf(ACCOUNTS[key])
   const response = await fetch(`${API}${pathname}`, {
     method,
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   const json = await response.json().catch(() => ({}))
   if (!response.ok || (json.code && json.code !== 1000)) {
-    throw new Error(`${method} ${pathname}: ${response.status} ${json.message ?? ""}`)
+    throw new Error(
+      `${method} ${pathname}: ${response.status} ${json.message ?? ""}`
+    )
   }
   return json.data
 }
@@ -268,14 +342,26 @@ export async function api(key, method, pathname, body) {
 export async function clearDemoConversations(key, titles) {
   const token = await tokenOf(ACCOUNTS[key])
   const headers = { Authorization: `Bearer ${token}` }
-  const response = await fetch(`${API}/conversations?page=1&limit=100`, { headers })
+  const response = await fetch(`${API}/conversations?page=1&limit=100`, {
+    headers,
+  })
   const body = await response.json()
   const items = body.data?.data ?? body.data ?? []
   const wanted = new Set(titles.map((title) => title.trim().toLowerCase()))
   let deleted = 0
   for (const item of items) {
-    if (!wanted.has(String(item.title ?? "").trim().toLowerCase())) continue
-    const res = await fetch(`${API}/conversations/${item.id}`, { method: "DELETE", headers })
+    if (
+      !wanted.has(
+        String(item.title ?? "")
+          .trim()
+          .toLowerCase()
+      )
+    )
+      continue
+    const res = await fetch(`${API}/conversations/${item.id}`, {
+      method: "DELETE",
+      headers,
+    })
     if (res.ok) deleted += 1
   }
   log(`cleared ${deleted} earlier demo conversation(s) of ${ACCOUNTS[key][0]}`)
@@ -289,7 +375,9 @@ async function profileOf([code, password]) {
   })
   const body = await response.json()
   const data = body.data ?? body
-  const sub = JSON.parse(Buffer.from(data.accessToken.split(".")[1], "base64url").toString()).sub
+  const sub = JSON.parse(
+    Buffer.from(data.accessToken.split(".")[1], "base64url").toString()
+  ).sub
   return { id: sub, fullName: data.fullName }
 }
 
@@ -304,27 +392,38 @@ export async function recordVideo(
   fs.mkdirSync(outDir, { recursive: true })
   const logo = `data:image/png;base64,${fs.readFileSync(logoFile).toString("base64")}`
   const profiles = Object.fromEntries(
-    await Promise.all(accounts.map(async (key) => [key, await profileOf(ACCOUNTS[key])]))
+    await Promise.all(
+      accounts.map(async (key) => [key, await profileOf(ACCOUNTS[key])])
+    )
   )
   const tourKeys = Object.values(profiles).flatMap(({ id }) =>
-    ["system-admin", "ingester", "client"].map((audience) => `overview:${audience}:${id}`)
+    ["system-admin", "ingester", "client"].map(
+      (audience) => `overview:${audience}:${id}`
+    )
   )
   // Headless Chromium has no PDF viewer, so the source drawer would stay blank: run the
   // scripts under `xvfb-run -a -s "-screen 0 1440x900x24"` and the browser opens headed.
   const browser = await chromium.launch({ headless: !process.env.DISPLAY })
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
-    ...(record ? { recordVideo: { dir: outDir, size: { width: 1440, height: 900 } } } : {}),
+    ...(record
+      ? { recordVideo: { dir: outDir, size: { width: 1440, height: 900 } } }
+      : {}),
     locale: "vi-VN",
   })
   // Merged, not overwritten: tourSeen() adds accounts created during the recording.
   await context.addInitScript((keys) => {
     let seen = []
     try {
-      seen = JSON.parse(window.localStorage.getItem("unisage_product_tour_seen") ?? "[]")
+      seen = JSON.parse(
+        window.localStorage.getItem("unisage_product_tour_seen") ?? "[]"
+      )
     } catch {}
     const all = [...new Set([...(Array.isArray(seen) ? seen : []), ...keys])]
-    window.localStorage.setItem("unisage_product_tour_seen", JSON.stringify(all))
+    window.localStorage.setItem(
+      "unisage_product_tour_seen",
+      JSON.stringify(all)
+    )
   }, tourKeys)
   await context.addInitScript(installOverlay)
   // Stored documents are served through a VS Code dev tunnel (*.devtunnels.ms), which shows
@@ -332,7 +431,10 @@ export async function recordVideo(
   // header is the tunnel's documented way for non-browser clients to skip that page.
   await context.route(/\.devtunnels\.ms\//, (route) =>
     route.continue({
-      headers: { ...route.request().headers(), "X-Tunnel-Skip-AntiPhishing-Page": "True" },
+      headers: {
+        ...route.request().headers(),
+        "X-Tunnel-Skip-AntiPhishing-Page": "True",
+      },
     })
   )
   const page = await context.newPage()
@@ -363,16 +465,26 @@ export async function recordVideo(
       log(`!!! sign-in page in a frame: ${url}`)
       return
     }
-    frame.waitForLoadState("domcontentloaded").then(() => frame.content()).then((html) => {
-      if (/about to connect to a developer tunnel|Sign in to GitHub/i.test(html.slice(0, 20_000))) {
-        failures += 1
-        log(`!!! tunnel interstitial in a frame: ${url}`)
-      }
-    }).catch(() => {})
+    frame
+      .waitForLoadState("domcontentloaded")
+      .then(() => frame.content())
+      .then((html) => {
+        if (
+          /about to connect to a developer tunnel|Sign in to GitHub/i.test(
+            html.slice(0, 20_000)
+          )
+        ) {
+          failures += 1
+          log(`!!! tunnel interstitial in a frame: ${url}`)
+        }
+      })
+      .catch(() => {})
   })
 
   const ready = () =>
-    page.waitForFunction(() => typeof window.__demoTip === "function" && document.body)
+    page.waitForFunction(
+      () => typeof window.__demoTip === "function" && document.body
+    )
 
   /** The on-screen box of the first of `locators` that is visible (scrolled into view). */
   async function boxOf(locators, { last = true } = {}) {
@@ -397,28 +509,45 @@ export async function recordVideo(
     page,
     profiles,
     tour: (anchor) => page.locator(`[data-tour="${anchor}"]`),
-    composer: () => page.locator('textarea[aria-label="Tin nhắn gửi UniSage"]:visible').first(),
+    composer: () =>
+      page
+        .locator('textarea[aria-label="Tin nhắn gửi UniSage"]:visible')
+        .first(),
     /** Marks the product tour as seen for `key` (an account created during the video). */
     async tourSeen(key) {
       const { id } = await profileOf(ACCOUNTS[key])
-      const keys = ["system-admin", "ingester", "client"].map((a) => `overview:${a}:${id}`)
+      const keys = ["system-admin", "ingester", "client"].map(
+        (a) => `overview:${a}:${id}`
+      )
       await page.evaluate((add) => {
         let seen = []
         try {
-          seen = JSON.parse(window.localStorage.getItem("unisage_product_tour_seen") ?? "[]")
+          seen = JSON.parse(
+            window.localStorage.getItem("unisage_product_tour_seen") ?? "[]"
+          )
         } catch {}
         const all = [...new Set([...(Array.isArray(seen) ? seen : []), ...add])]
-        window.localStorage.setItem("unisage_product_tour_seen", JSON.stringify(all))
+        window.localStorage.setItem(
+          "unisage_product_tour_seen",
+          JSON.stringify(all)
+        )
       }, keys)
     },
 
     /** The newest assistant reply: its text, sources and action row. */
-    answer: () => page.locator('[data-tour="chat-reply-actions"]').last().locator("xpath=.."),
+    answer: () =>
+      page
+        .locator('[data-tour="chat-reply-actions"]')
+        .last()
+        .locator("xpath=.."),
 
     /** Scenario label at the top of the screen; `label(null)` removes it. */
     async label(title, sub) {
       await ready()
-      await page.evaluate((value) => window.__demoLabel(value), title ? { title, sub } : null)
+      await page.evaluate(
+        (value) => window.__demoLabel(value),
+        title ? { title, sub } : null
+      )
       log(`label: ${title ?? "(none)"}${sub ? ` - ${sub}` : ""}`)
     },
 
@@ -433,10 +562,20 @@ export async function recordVideo(
      * closing card) leaves it up until the recording ends, so the video does not end on the
      * app page behind it.
      */
-    async card(title, lines, ms = 5000, { showLogo = true, keep = false } = {}) {
+    async card(
+      title,
+      lines,
+      ms = 5000,
+      { showLogo = true, keep = false } = {}
+    ) {
       if (!record) return
       await ready()
-      await page.evaluate((args) => window.__demoCard(args), { logo, title, lines, showLogo })
+      await page.evaluate((args) => window.__demoCard(args), {
+        logo,
+        title,
+        lines,
+        showLogo,
+      })
       await page.waitForTimeout(ms)
       if (!keep) await page.evaluate(() => window.__demoCardClear())
     },
@@ -448,9 +587,15 @@ export async function recordVideo(
       const box = await boxOf([locator, fallback])
       await ready()
       await page.evaluate((args) => window.__demoTip(args), {
-        box, text, step, total: totalSteps, side,
+        box,
+        text,
+        step,
+        total: totalSteps,
+        side,
       })
-      log(`tooltip ${step}/${totalSteps}${box ? "" : " (centred)"}: ${text.replace(/<[^>]+>/g, "")}`)
+      log(
+        `tooltip ${step}/${totalSteps}${box ? "" : " (centred)"}: ${text.replace(/<[^>]+>/g, "")}`
+      )
       await page.waitForTimeout(ms)
       await page.evaluate(() => window.__demoClear())
     },
@@ -462,7 +607,8 @@ export async function recordVideo(
         return await wait()
       } finally {
         const end = vt()
-        if (end - start > CUT_AFTER) cuts.push([start + keepStart, end - keepEnd])
+        if (end - start > CUT_AFTER)
+          cuts.push([start + keepStart, end - keepEnd])
       }
     },
 
@@ -492,7 +638,8 @@ export async function recordVideo(
       await input.fill("")
       if (record) {
         await input.pressSequentially(text, { delay })
-        if ((await input.inputValue().catch(() => text)) !== text) await input.fill(text)
+        if ((await input.inputValue().catch(() => text)) !== text)
+          await input.fill(text)
       } else {
         await input.fill(text)
       }
@@ -510,7 +657,10 @@ export async function recordVideo(
       await option.click()
       await pause(900)
       // Radix selects sometimes swallow the first click: fall back to the retrying pick.
-      if (typeof name === "string" && !(await trigger.innerText()).includes(name)) {
+      if (
+        typeof name === "string" &&
+        !(await trigger.innerText()).includes(name)
+      ) {
         await demo.select(trigger, name)
       }
     },
@@ -518,7 +668,8 @@ export async function recordVideo(
     /** Clicks `locator` after an optional caption. */
     async press(locator, caption, { ms = 2200, ...options } = {}) {
       // "" rings the element without a caption.
-      if (caption != null) await demo.hint(locator, caption, { ms: caption ? ms : 900 })
+      if (caption != null)
+        await demo.hint(locator, caption, { ms: caption ? ms : 900 })
       await locator.click(options)
       await pause(900)
     },
@@ -528,10 +679,15 @@ export async function recordVideo(
      * where it is), else by URL; `pathname` is the page's path.
      */
     async go(label, pathname, caption) {
-      const link = page.getByRole("link", { name: label, exact: true }).filter({ visible: true })
+      const link = page
+        .getByRole("link", { name: label, exact: true })
+        .filter({ visible: true })
       if (await link.count()) {
         await demo.press(link.first(), caption ?? `Mở mục <b>${label}</b>`)
-        await page.waitForURL((url) => url.pathname.startsWith(pathname), { timeout: 20_000 })
+        await page
+          .waitForURL((url) => url.pathname.startsWith(pathname), {
+            timeout: 20_000,
+          })
           .catch(() => page.goto(`${BASE}${pathname}`))
       } else {
         await page.goto(`${BASE}${pathname}`)
@@ -546,7 +702,9 @@ export async function recordVideo(
      * screen waiting for a button that never came).
      */
     async waitForAnswer({ blockedBefore } = {}) {
-      const stop = page.getByRole("button", { name: "Dừng tạo câu trả lời" }).first()
+      const stop = page
+        .getByRole("button", { name: "Dừng tạo câu trả lời" })
+        .first()
       const blocked = page.getByText(/Bạn đã dùng hết hạn mức/)
       const before = blockedBefore ?? (await blocked.count())
       let wasBlocked = false
@@ -563,8 +721,11 @@ export async function recordVideo(
           if (!running && (started || Date.now() > deadline - 220_000)) break
           await page.waitForTimeout(300)
         }
-        await demo.tour("chat-reply-actions").last()
-          .waitFor({ state: "visible", timeout: 30_000 }).catch(() => {})
+        await demo
+          .tour("chat-reply-actions")
+          .last()
+          .waitFor({ state: "visible", timeout: 30_000 })
+          .catch(() => {})
       })
       await page.waitForTimeout(wasBlocked ? 800 : 1800)
       return { blocked: wasBlocked }
@@ -575,7 +736,9 @@ export async function recordVideo(
       const box = input ?? demo.composer()
       const interrupted = page.getByText(/Câu trả lời bị gián đoạn/)
       const interruptedBefore = await interrupted.count()
-      const blockedBefore = await page.getByText(/Bạn đã dùng hết hạn mức/).count()
+      const blockedBefore = await page
+        .getByText(/Bạn đã dùng hết hạn mức/)
+        .count()
       await box.click()
       if (record) await box.pressSequentially(text, { delay: 45 })
       else await box.fill(text)
@@ -588,11 +751,16 @@ export async function recordVideo(
         log("answer: (blocked by the usage limit)")
         return
       }
-      const answer = await demo.answer().innerText().catch(() => "")
+      const answer = await demo
+        .answer()
+        .innerText()
+        .catch(() => "")
       log(`answer: ${answer.slice(0, 300).replace(/\s+/g, " ")}`)
       if ((await interrupted.count()) > interruptedBefore) {
         failures += 1
-        log("!!! the answer was interrupted (temporary agent error) - re-record this video")
+        log(
+          "!!! the answer was interrupted (temporary agent error) - re-record this video"
+        )
       }
     },
 
@@ -625,7 +793,9 @@ export async function recordVideo(
       await page.locator("#code").pressSequentially(code, { delay: 70 })
       await page.locator("#password").pressSequentially(password, { delay: 70 })
       await page.getByRole("button", { name: "Đăng nhập", exact: true }).click()
-      await page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 30_000 })
+      await page.waitForURL((url) => !url.pathname.startsWith("/login"), {
+        timeout: 30_000,
+      })
       await page.waitForTimeout(1200)
       log(`logged in as ${code} -> ${page.url()}`)
     },
@@ -643,7 +813,9 @@ export async function recordVideo(
           ? sidebar
           : page.getByRole("button", { name: "Tài khoản" })
         await trigger.filter({ visible: true }).first().click({ timeout: 5000 })
-        await page.getByRole("menuitem", { name: "Đăng xuất" }).click({ timeout: 5000 })
+        await page
+          .getByRole("menuitem", { name: "Đăng xuất" })
+          .click({ timeout: 5000 })
         await page.waitForURL(`${BASE}/`, { timeout: 15_000 })
       } catch {
         log("logout via the menu failed - clearing the session instead")
@@ -651,7 +823,8 @@ export async function recordVideo(
         await page.evaluate(() => {
           const keep = window.localStorage.getItem("unisage_product_tour_seen")
           window.localStorage.clear()
-          if (keep) window.localStorage.setItem("unisage_product_tour_seen", keep)
+          if (keep)
+            window.localStorage.setItem("unisage_product_tour_seen", keep)
         })
         await page.goto(`${BASE}/`)
       }
@@ -666,7 +839,9 @@ export async function recordVideo(
         failures += 1
         log(`!!! ${label} failed: ${error.message.split("\n")[0]}`)
         await page
-          .screenshot({ path: path.join(outDir, `${name}-loi-${label.split(":")[0]}.png`) })
+          .screenshot({
+            path: path.join(outDir, `${name}-loi-${label.split(":")[0]}.png`),
+          })
           .catch(() => {})
       }
     },
@@ -687,11 +862,17 @@ export async function recordVideo(
         fs.renameSync(target, raw)
         fs.writeFileSync(cutsFile, JSON.stringify(cuts))
         const script = new URL("./cut_waits.py", import.meta.url).pathname
-        log(execFileSync("python3", [script, raw, target, cutsFile]).toString().trim())
+        log(
+          execFileSync("python3", [script, raw, target, cutsFile])
+            .toString()
+            .trim()
+        )
         fs.rmSync(raw)
         fs.rmSync(cutsFile)
       }
-      log(`video: ${target} - ${step}/${totalSteps} tooltips, ${failures} failed scene(s)`)
+      log(
+        `video: ${target} - ${step}/${totalSteps} tooltips, ${failures} failed scene(s)`
+      )
     } else {
       log(`${name}: done without recording, ${failures} failed scene(s)`)
     }
