@@ -8,7 +8,9 @@ import { BASE, clearDemoConversations, recordVideo } from "./lib/demo-kit.mjs"
 import { Q } from "./lib/questions.mjs"
 
 const outDir = path.resolve(process.argv[2] ?? "output/demo")
-const logoFile = process.argv[3] ?? new URL("./lib/unisage-card-logo.png", import.meta.url).pathname
+const logoFile =
+  process.argv[3] ??
+  new URL("./lib/unisage-card-logo.png", import.meta.url).pathname
 
 const Q_SEMINAR = Q.seminar
 // Only in A2 (cấp 2): the weights question is also answered by a public QTDL plan.
@@ -42,7 +44,10 @@ const matrix = `<table style="border-collapse:collapse;margin:6px auto;font-size
 
 await recordVideo(
   {
-    name: "video-02-phan-quyen", outDir, logoFile, totalSteps: 6,
+    name: "video-02-phan-quyen",
+    outDir,
+    logoFile,
+    totalSteps: 6,
     accounts: ["cnpmL0", "cnpmL2", "ktL5"],
   },
   async (d) => {
@@ -50,12 +55,16 @@ await recordVideo(
     await d.scene("mở đầu", async () => {
       await page.goto(`${BASE}/`)
       await page.waitForLoadState("networkidle").catch(() => {})
-      await d.card("Phân quyền tài liệu", [
-        "Tài liệu <b>công khai</b>: mọi người dùng, kể cả khách.",
-        "Tài liệu <b>nội bộ</b>: đúng phòng ban <b>và</b> cấp truy cập ≥ cấp tối thiểu của " +
-          "tài liệu (0–5).",
-        "Cùng một câu hỏi, mỗi tài khoản nhận kết quả theo phạm vi quyền của mình.",
-      ], 9000)
+      await d.card(
+        "Phân quyền tài liệu",
+        [
+          "Tài liệu <b>công khai</b>: mọi người dùng, kể cả khách.",
+          "Tài liệu <b>nội bộ</b>: đúng phòng ban <b>và</b> cấp truy cập ≥ cấp tối thiểu của " +
+            "tài liệu (0–5).",
+          "Cùng một câu hỏi, mỗi tài khoản nhận kết quả theo phạm vi quyền của mình.",
+        ],
+        9000
+      )
     })
 
     await d.scene("1: khách, tài liệu nội bộ", async () => {
@@ -63,7 +72,8 @@ await recordVideo(
       await d.ask(Q_SEMINAR, { input: page.getByLabel("Hỏi UniSage") })
       await d.tipAnswer(
         "Lịch seminar là tài liệu nội bộ của BM Công nghệ Phần mềm. Khách không có quyền nên " +
-          "hệ thống không dùng tài liệu này để trả lời.")
+          "hệ thống không dùng tài liệu này để trả lời."
+      )
     })
 
     await d.scene("2: đúng bộ môn, đủ cấp", async () => {
@@ -74,7 +84,8 @@ await recordVideo(
       await d.ask(Q_SEMINAR)
       await d.tipAnswer(
         "Cùng bộ môn; cấp của tài khoản (0) ≥ cấp tối thiểu của tài liệu (0) nên tài liệu " +
-          "được dùng để trả lời.")
+          "được dùng để trả lời."
+      )
     })
 
     await d.scene("3: đúng bộ môn, chưa đủ cấp", async () => {
@@ -83,7 +94,8 @@ await recordVideo(
       await d.ask(Q_THESIS)
       await d.tipAnswer(
         "Quy chế chấm khóa luận yêu cầu cấp 2. Tài khoản cấp 0 chưa đủ điều kiện dù cùng bộ " +
-          "môn, nên nội dung quy chế không được dùng.")
+          "môn, nên nội dung quy chế không được dùng."
+      )
     })
 
     await d.scene("4: đủ cấp", async () => {
@@ -93,7 +105,9 @@ await recordVideo(
       await d.newChat()
       await d.label("Tình huống 4 · Đủ cấp", WHO.cnpmL2)
       await d.ask(Q_THESIS)
-      await d.tipAnswer("Cấp 2 xem được tài liệu cấp 0, 1 và 2 của bộ môn mình.")
+      await d.tipAnswer(
+        "Cấp 2 xem được tài liệu cấp 0, 1 và 2 của bộ môn mình."
+      )
     })
 
     await d.scene("5: cấp cao nhất, khác bộ môn", async () => {
@@ -105,23 +119,31 @@ await recordVideo(
       await d.ask(Q_SEMINAR)
       await d.tipAnswer(
         "Cấp 5 là cấp cao nhất nhưng thuộc BM Kế toán. Khác phòng ban thì không xem được " +
-          "tài liệu nội bộ của BM Công nghệ Phần mềm.")
+          "tài liệu nội bộ của BM Công nghệ Phần mềm."
+      )
     })
 
     await d.scene("6: tài liệu của chính đơn vị", async () => {
       await d.newChat()
       await d.label("Tình huống 6 · Tài liệu của chính đơn vị", WHO.ktL5)
       await d.ask(Q_KT)
-      await d.tipAnswer("Tài liệu nội bộ của chính BM Kế toán thì tài khoản này xem được.")
+      await d.tipAnswer(
+        "Tài liệu nội bộ của chính BM Kế toán thì tài khoản này xem được."
+      )
     })
 
     await d.scene("kết", async () => {
       await d.label(null)
       await d.card("Kết quả theo tài khoản", [matrix], 9000)
-      await d.card("Tóm tắt", [
-        "Tài liệu nội bộ: đúng phòng ban <b>và</b> đủ cấp truy cập.",
-        "Không có quyền thì nội dung tài liệu không được dùng và không bị lộ.",
-      ], 6500, { keep: true })
+      await d.card(
+        "Tóm tắt",
+        [
+          "Tài liệu nội bộ: đúng phòng ban <b>và</b> đủ cấp truy cập.",
+          "Không có quyền thì nội dung tài liệu không được dùng và không bị lộ.",
+        ],
+        6500,
+        { keep: true }
+      )
     })
   }
 )

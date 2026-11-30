@@ -11,21 +11,34 @@
 // clarification panel is answered, but a question naming a cohort or major may still be saved
 // into the account's academic profile: reset the demo profiles after warming up.
 
-import { BASE, clearDemoConversations, log, recordVideo } from "./lib/demo-kit.mjs"
+import {
+  BASE,
+  clearDemoConversations,
+  log,
+  recordVideo,
+} from "./lib/demo-kit.mjs"
 import { WARMUP } from "./lib/questions.mjs"
 
 const ROUNDS = 2
 const only = process.env.ONLY_ACCOUNTS?.split(",")
 const wanted = (key) => !only || only.includes(key ?? "guest")
-const accounts = [...new Set(WARMUP.map(([key]) => key).filter(Boolean))].filter(wanted)
+const accounts = [
+  ...new Set(WARMUP.map(([key]) => key).filter(Boolean)),
+].filter(wanted)
 
 for (let round = 1; round <= ROUNDS; round += 1) {
   for (const key of [...(wanted(null) ? [null] : []), ...accounts]) {
-    const conversations = WARMUP.filter(([owner]) => owner === key).map(([, qs]) => qs)
+    const conversations = WARMUP.filter(([owner]) => owner === key).map(
+      ([, qs]) => qs
+    )
     await recordVideo(
       {
-        name: `warmup-${round}-${key ?? "guest"}`, outDir: "/tmp", logoFile: "/home/huy/Main/image.png",
-        totalSteps: 0, accounts: key ? [key] : [], record: false,
+        name: `warmup-${round}-${key ?? "guest"}`,
+        outDir: "/tmp",
+        logoFile: "/home/huy/Main/image.png",
+        totalSteps: 0,
+        accounts: key ? [key] : [],
+        record: false,
       },
       async (d) => {
         if (key) await d.login(key)
@@ -34,7 +47,10 @@ for (let round = 1; round <= ROUNDS; round += 1) {
             if (key) await d.newChat()
             else await d.page.goto(`${BASE}/`)
             for (const [index, question] of questions.entries()) {
-              const input = !key && index === 0 ? d.page.getByLabel("Hỏi UniSage") : undefined
+              const input =
+                !key && index === 0
+                  ? d.page.getByLabel("Hỏi UniSage")
+                  : undefined
               await d.ask(question, { input })
             }
           })
@@ -46,6 +62,8 @@ for (let round = 1; round <= ROUNDS; round += 1) {
 }
 
 for (const key of accounts) {
-  const titles = WARMUP.filter(([owner]) => owner === key).map(([, qs]) => qs[0])
+  const titles = WARMUP.filter(([owner]) => owner === key).map(
+    ([, qs]) => qs[0]
+  )
   await clearDemoConversations(key, titles)
 }
