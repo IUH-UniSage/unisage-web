@@ -252,7 +252,7 @@ jobs:
           echo "start_ts=$(date +%s)" >> "$GITHUB_OUTPUT"
           [ -n "$GH_TOKEN" ] || { echo "::error::INFRA_DISPATCH_TOKEN is not set"; exit 1; }
           old=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$INFRA_REPO/contents/k8s/apps/kustomization.yaml" \
-            | sed -nE "s/.*name: *unisage\/$SVC, *newTag: *\"?([^\",} ]+).*/\1/p" | head -1)
+            | sed -nE "s/.*name: *unisage\/$SVC,.*newTag: *\"?([^\",} ]+).*/\1/p" | head -1)
           echo "Currently deployed: unisage/$SVC:${old:-<none>}"
           echo "old_tag=$old" >> "$GITHUB_OUTPUT"
 
@@ -392,7 +392,7 @@ jobs:
             if [ -z "$old" ] && [ -n "$INFRA_TOKEN" ]; then
               old=$(GH_TOKEN=$INFRA_TOKEN gh api -H 'Accept: application/vnd.github.raw' \
                 repos/IUH-UniSage/unisage-infra/contents/k8s/apps/kustomization.yaml 2>/dev/null \
-                | sed -nE "s/.*name: *unisage\/$SVC, *newTag: *\"?([^\",} ]+).*/\1/p" | head -1) || true
+                | sed -nE "s/.*name: *unisage\/$SVC,.*newTag: *\"?([^\",} ]+).*/\1/p" | head -1) || true
             fi
             old=${old:-?}
 
