@@ -1,0 +1,37 @@
+# VCS and tooling
+.git
+.github
+.husky
+.devcontainer
+.claude
+.mcp.json
+.vscode
+.idea
+
+# Dependencies and build output (rebuilt inside the image)
+node_modules
+dist
+dist-ssr
+storybook-static
+
+# Env files: VITE_* values come from build args, never from a local .env
+.env
+.env.*
+*.local
+
+# Test, report and demo output
+output
+playwright-report
+test-results
+.playwright-cli
+coverage
+e2e
+docs
+changes
+_to_delete
+__pycache__
+*.log
+
+# Image definition itself
+Dockerfile
+.dockerignore

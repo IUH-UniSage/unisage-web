@@ -31,6 +31,30 @@ npm run test:e2e
 npm run build
 ```
 
+## Docker image
+
+The `Dockerfile` builds the SPA with Node 24 and the pinned pnpm, then serves
+`dist/` from unprivileged nginx on port `8080` (`docker/nginx.conf`).
+
+```bash
+docker build -t unisage-web .
+docker run --rm -p 8080:8080 unisage-web
+```
+
+`VITE_*` values are baked into the bundle at build time, so pass them as build
+args (`--build-arg NAME=value`), not as runtime environment variables:
+
+- `VITE_API_BASE_URL` - default `/api/v1/master`
+- `VITE_AI_API_BASE_URL` - default `/api/v1/ai`
+- `VITE_ENABLE_QUERY_DEVTOOLS` - default `false`
+
+The defaults are relative, so the API must be served from the same origin as
+the web app: the ingress routes `/api/v1/master/**` and `/api/v1/ai/**` to the
+API Gateway and everything else to this container. nginx does not proxy
+`/api` itself; any unknown path, `/api` included, falls back to `index.html`.
+Hashed files under `/assets/` are cached as immutable, `index.html` is served
+with `no-cache`, and `GET /healthz` returns `200` for probes.
+
 ## Foundation routes
 
 - `/login` - sign in (`/auth/login` redirects here for compatibility)
