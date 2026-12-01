@@ -359,7 +359,7 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: {actions: read}   # read the run start time (Run start time step)
+    permissions: { actions: read } # read the run start time (Run start time step)
     steps:
       - name: Run start time
         # Start of this run attempt (CI included), so Slack can show the whole pipeline time.
