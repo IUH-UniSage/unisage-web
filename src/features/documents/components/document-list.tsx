@@ -234,7 +234,7 @@ function DocumentFilters({
       onSearchChange={(value) => onFilterChange("search", value)}
       search={filters.search}
       searchAriaLabel="Tìm tài liệu"
-      searchPlaceholder="Tìm theo tiêu đề tài liệu..."
+      searchPlaceholder="Tìm theo tiêu đề hoặc tên file..."
     >
       <Select
         onValueChange={(value) => onFilterChange("status", value)}
